@@ -1,401 +1,483 @@
 [
-{
-"id": "s_beehwa_23482991",
-"author": "Team. 비화",
-"createdAt": 1794630700000,
-"linkStatus": "locked",
-"pMax": 1,
-"pMin": 1,
-"prio": 2,
-"status": "wish",
-"system": "CoC",
-"tags": [
-"고어",
-"영화관"
-],
-"time": "",
-"title": "POPCORN CINEMA 🍿",
-"url": "https://www.postype.com/@beehwa-510/post/23482991",
-"warns": [
-"텍스트 고어",
-"장기·시체",
-"절단",
-"유혈",
-"바디 호러",
-"불합리한 상황",
-"무력함",
-"열린 결말",
-"로스트 높음"
-],
-"mood": "gore"
-},
-{
-"id": "s_dokgam_23468776",
-"author": "독감",
-"createdAt": 1794631100002,
-"linkStatus": "ok",
-"pMax": 1,
-"pMin": 1,
-"prio": 2,
-"status": "wish",
-"system": "CoC",
-"tags": [
-"시리어스",
-"로맨스",
-"관계성",
-"과거",
-"숙련자 추천",
-"타이만"
-],
-"time": "7~12시간",
-"title": "능소화 지는 날",
-"traits": {
-"era": "근대·과거",
-"kpc": "있음",
-"lost": "낮음"
-},
-"url": "https://www.postype.com/@dokgamsnr/post/23468776",
-"warns": [
-"전기고문",
-"KPC 로스트 중간"
-],
-"mood": "love"
-},
-{
-"id": "s_kimchi_23489831",
-"author": "연곤",
-"createdAt": 1794631100000,
-"linkStatus": "ok",
-"pMax": 0,
-"pMin": 0,
-"prio": 2,
-"status": "wish",
-"system": "CoC",
-"tags": [
-"공포",
-"코미디",
-"뱀파이어"
-],
-"time": "",
-"title": "There is Toooo much Red (투머치드)",
-"traits": {
-"kpc": "있음"
-},
-"url": "https://www.postype.com/@kimchi-trpg/post/23489831",
-"warns": [
-"유혈",
-"사망 묘사",
-"흡혈",
-"PvP 가능",
-"로스트 가능",
-"진상 일부 미공개"
-],
-"mood": "fun"
-},
-{
-"id": "s_kimiyou_23492820",
-"author": "키미유",
-"createdAt": 1794629400000,
-"linkStatus": "ok",
-"pMax": 0,
-"pMin": 0,
-"prio": 2,
-"status": "wish",
-"system": "CoC",
-"tags": [
-"탐색",
-"클로즈드",
-"판타지",
-"단편",
-"2차 창작",
-"소인",
-"저택"
-],
-"time": "",
-"title": "마루 밑의 탐사자 (마밑탐)",
-"traits": {
-"stage": "클로즈드"
-},
-"url": "https://www.postype.com/@kimiyou/post/23492820",
-"warns": [
-"KPC 로스트 가능"
-],
-"mood": ""
-},
-{
-"id": "s_umuuuunme_23414313",
-"url": "https://www.postype.com/@umuuuunme/post/23414313",
-"title": "눅눅함 사이의 핏자국 (핏자국)",
-"author": "유문매",
-"pMin": 1,
-"pMax": 1,
-"time": "2~4시간",
-"traits": {
-"kpc": "있음",
-"stage": "시티",
-"era": "현대"
-},
-"tags": [
-"미스터리",
-"타이만",
-"시티",
-"현대",
-"범죄",
-"실종"
-],
-"warns": [
-"살인",
-"시체 훼손",
-"강도",
-"로스트 가능"
-],
-"mood": "myst",
-"linkStatus": "ok",
-"system": "CoC",
-"status": "wish",
-"prio": 2,
-"memo": "",
-"pending": false,
-"linkCheckedAt": 1794731800000,
-"createdAt": 1794731800000,
-"updatedAt": 1794731800000
-},
-{
-"id": "s_altxfamily_23365439",
-"url": "https://www.postype.com/@altxfamily/post/23365439",
-"title": "토킹 헤드: 대안가족을 찾아서",
-"author": "Team. 대안가족",
-"pMin": 0,
-"pMax": 0,
-"time": "",
-"tags": [],
-"warns": [
-"성인 인증 필요"
-],
-"mood": "",
-"linkStatus": "locked",
-"system": "CoC",
-"status": "wish",
-"prio": 2,
-"memo": "",
-"pending": false,
-"linkCheckedAt": 1794731800000,
-"createdAt": 1794731800001,
-"updatedAt": 1794731800001
-},
-{
-"id": "s_myojigi_23288381",
-"url": "https://www.postype.com/@myojigi/post/23288381",
-"title": "Nighttime Three-soda Show: With Pizza",
-"author": "묘지기",
-"pMin": 0,
-"pMax": 0,
-"time": "",
-"tags": [
-"코미디",
-"공포",
-"B급",
-"블랙 코미디",
-"토크쇼"
-],
-"warns": [],
-"mood": "fun",
-"linkStatus": "ok",
-"system": "CoC",
-"status": "wish",
-"prio": 2,
-"memo": "",
-"pending": false,
-"linkCheckedAt": 1794731800000,
-"createdAt": 1794731800002,
-"updatedAt": 1794731800002
-},
-{
-"id": "s_dkdsydgktpdy_23304454",
-"url": "https://www.postype.com/@dkdsydgktpdy/post/23304454",
-"title": "밀리 블루레이: 여우비",
-"author": "여우비",
-"pMin": 1,
-"pMax": 1,
-"time": "2~4시간",
-"traits": {
-"kpc": "있음",
-"era": "현대",
-"lost": "보통"
-},
-"tags": [
-"공포",
-"타이만",
-"현대",
-"코즈믹 호러",
-"영화",
-"레일로드"
-],
-"warns": [
-"기억 침해",
-"사생활 강제 관람",
-"자아·현실 혼란",
-"메타픽션",
-"로스트 중간"
-],
-"mood": "fear",
-"linkStatus": "ok",
-"system": "CoC",
-"status": "wish",
-"prio": 2,
-"memo": "",
-"pending": false,
-"linkCheckedAt": 1794731800000,
-"createdAt": 1794731800003,
-"updatedAt": 1794731800003
-},
-{
-"id": "s_shapeof1ove_23296291",
-"url": "https://www.postype.com/@shapeof1ove/post/23296291",
-"title": "카인신드롬",
-"author": "사랑의 형태에 대하여",
-"pMin": 1,
-"pMax": 1,
-"time": "",
-"traits": {
-"kpc": "있음",
-"era": "현대",
-"lost": "높음"
-},
-"tags": [
-"시리어스",
-"타이만",
-"현대",
-"사이비",
-"가족",
-"레일로드"
-],
-"warns": [
-"사이비",
-"세뇌",
-"살해",
-"유혈",
-"로스트 매우 높음",
-"해피엔딩 없음"
-],
-"mood": "",
-"linkStatus": "ok",
-"system": "CoC",
-"status": "wish",
-"prio": 2,
-"memo": "",
-"pending": false,
-"linkCheckedAt": 1794731800000,
-"createdAt": 1794731800004,
-"updatedAt": 1794731800004
-},
-{
-"id": "s_yeong-ryeon_23271828",
-"url": "https://www.postype.com/@yeong-ryeon/post/23271828",
-"title": "여명 열차",
-"author": "패화",
-"pMin": 1,
-"pMax": 1,
-"time": "1~3시간",
-"traits": {
-"kpc": "있음",
-"lost": "확정 로스트 있음"
-},
-"tags": [
-"슬픔",
-"타이만",
-"열차",
-"이별"
-],
-"warns": [
-"자살 암시",
-"살해",
-"폭력",
-"사고·재난",
-"확정 로스트"
-],
-"mood": "sad",
-"linkStatus": "ok",
-"system": "CoC",
-"status": "wish",
-"prio": 2,
-"memo": "",
-"pending": false,
-"linkCheckedAt": 1794731800000,
-"createdAt": 1794731800005,
-"updatedAt": 1794731800005
-},
-{
-"id": "s_xxxearendel_23194604",
-"url": "https://www.postype.com/@xxxearendel/post/23194604",
-"title": "그날, 파란 해수",
-"author": "shine",
-"pMin": 1,
-"pMax": 1,
-"time": "4~6시간",
-"traits": {
-"kpc": "있음",
-"era": "현대",
-"lost": "보통"
-},
-"tags": [
-"공포",
-"미스터리",
-"타이만",
-"현대",
-"가족 비극",
-"레일로드"
-],
-"warns": [
-"사망",
-"살해",
-"가정 폭력",
-"아동 학대",
-"불쾌한 결말 가능",
-"로스트 중간"
-],
-"mood": "fear",
-"linkStatus": "ok",
-"system": "CoC",
-"status": "wish",
-"prio": 2,
-"memo": "",
-"pending": false,
-"linkCheckedAt": 1794731800000,
-"createdAt": 1794731800006,
-"updatedAt": 1794731800006
-},
-{
-"id": "s_myochoqovh_22511342",
-"url": "https://www.postype.com/@myochoqovh/post/22511342",
-"title": "청색 화상, 그리고 ■",
-"author": "묘쵸",
-"pMin": 1,
-"pMax": 1,
-"time": "10시간 이상",
-"traits": {
-"kpc": "있음"
-},
-"tags": [
-"로맨스",
-"코미디",
-"타이만",
-"학원",
-"청춘",
-"여름"
-],
-"warns": [
-"기존 서사 있는 페어 추천"
-],
-"mood": "love",
-"linkStatus": "ok",
-"system": "CoC",
-"status": "wish",
-"prio": 2,
-"memo": "",
-"pending": false,
-"linkCheckedAt": 1794731800000,
-"createdAt": 1794731800007,
-"updatedAt": 1794731800007
-}
+ {
+  "id": "s_beehwa_23482991",
+  "author": "Team. 비화",
+  "createdAt": 1794630700000,
+  "linkStatus": "locked",
+  "pMax": 1,
+  "pMin": 1,
+  "prio": 2,
+  "status": "wish",
+  "system": "CoC",
+  "tags": [
+   "고어",
+   "영화관"
+  ],
+  "time": "",
+  "title": "POPCORN CINEMA 🍿",
+  "url": "https://www.postype.com/@beehwa-510/post/23482991",
+  "warns": [
+   "텍스트 고어",
+   "장기·시체",
+   "절단",
+   "유혈",
+   "바디 호러",
+   "불합리한 상황",
+   "무력함",
+   "열린 결말",
+   "로스트 높음"
+  ],
+  "mood": "gore"
+ },
+ {
+  "id": "s_dokgam_23468776",
+  "author": "독감",
+  "createdAt": 1794631100002,
+  "linkStatus": "ok",
+  "pMax": 1,
+  "pMin": 1,
+  "prio": 2,
+  "status": "wish",
+  "system": "CoC",
+  "tags": [
+   "시리어스",
+   "로맨스",
+   "관계성",
+   "과거",
+   "숙련자 추천",
+   "타이만"
+  ],
+  "time": "7~12시간",
+  "title": "능소화 지는 날",
+  "traits": {
+   "era": "근대·과거",
+   "kpc": "있음",
+   "lost": "낮음"
+  },
+  "url": "https://www.postype.com/@dokgamsnr/post/23468776",
+  "warns": [
+   "전기고문",
+   "KPC 로스트 중간"
+  ],
+  "mood": "love"
+ },
+ {
+  "id": "s_kimchi_23489831",
+  "author": "연곤",
+  "createdAt": 1794631100000,
+  "linkStatus": "ok",
+  "pMax": 0,
+  "pMin": 0,
+  "prio": 2,
+  "status": "wish",
+  "system": "CoC",
+  "tags": [
+   "공포",
+   "코미디",
+   "뱀파이어"
+  ],
+  "time": "",
+  "title": "There is Toooo much Red (투머치드)",
+  "traits": {
+   "kpc": "있음"
+  },
+  "url": "https://www.postype.com/@kimchi-trpg/post/23489831",
+  "warns": [
+   "유혈",
+   "사망 묘사",
+   "흡혈",
+   "PvP 가능",
+   "로스트 가능",
+   "진상 일부 미공개"
+  ],
+  "mood": "fun"
+ },
+ {
+  "id": "s_kimiyou_23492820",
+  "author": "키미유",
+  "createdAt": 1794629400000,
+  "linkStatus": "ok",
+  "pMax": 0,
+  "pMin": 0,
+  "prio": 2,
+  "status": "wish",
+  "system": "CoC",
+  "tags": [
+   "탐색",
+   "클로즈드",
+   "판타지",
+   "단편",
+   "2차 창작",
+   "소인",
+   "저택"
+  ],
+  "time": "",
+  "title": "마루 밑의 탐사자 (마밑탐)",
+  "traits": {
+   "stage": "클로즈드"
+  },
+  "url": "https://www.postype.com/@kimiyou/post/23492820",
+  "warns": [
+   "KPC 로스트 가능"
+  ],
+  "mood": ""
+ },
+ {
+  "id": "s_umuuuunme_23414313",
+  "url": "https://www.postype.com/@umuuuunme/post/23414313",
+  "title": "눅눅함 사이의 핏자국 (핏자국)",
+  "author": "유문매",
+  "pMin": 1,
+  "pMax": 1,
+  "time": "2~4시간",
+  "traits": {
+   "kpc": "있음",
+   "stage": "시티",
+   "era": "현대"
+  },
+  "tags": [
+   "미스터리",
+   "타이만",
+   "시티",
+   "현대",
+   "범죄",
+   "실종"
+  ],
+  "warns": [
+   "살인",
+   "시체 훼손",
+   "강도",
+   "로스트 가능"
+  ],
+  "mood": "myst",
+  "linkStatus": "ok",
+  "system": "CoC",
+  "status": "wish",
+  "prio": 2,
+  "memo": "",
+  "pending": false,
+  "linkCheckedAt": 1794731800000,
+  "createdAt": 1794731800000,
+  "updatedAt": 1794731800000
+ },
+ {
+  "id": "s_altxfamily_23365439",
+  "url": "https://www.postype.com/@altxfamily/post/23365439",
+  "title": "토킹 헤드: 대안가족을 찾아서",
+  "author": "Team. 대안가족",
+  "pMin": 0,
+  "pMax": 0,
+  "time": "",
+  "tags": [],
+  "warns": [
+   "성인 인증 필요"
+  ],
+  "mood": "",
+  "linkStatus": "locked",
+  "system": "CoC",
+  "status": "wish",
+  "prio": 2,
+  "memo": "",
+  "pending": false,
+  "linkCheckedAt": 1794731800000,
+  "createdAt": 1794731800001,
+  "updatedAt": 1794731800001
+ },
+ {
+  "id": "s_myojigi_23288381",
+  "url": "https://www.postype.com/@myojigi/post/23288381",
+  "title": "Nighttime Three-soda Show: With Pizza",
+  "author": "묘지기",
+  "pMin": 0,
+  "pMax": 0,
+  "time": "",
+  "tags": [
+   "코미디",
+   "공포",
+   "B급",
+   "블랙 코미디",
+   "토크쇼"
+  ],
+  "warns": [],
+  "mood": "fun",
+  "linkStatus": "ok",
+  "system": "CoC",
+  "status": "wish",
+  "prio": 2,
+  "memo": "",
+  "pending": false,
+  "linkCheckedAt": 1794731800000,
+  "createdAt": 1794731800002,
+  "updatedAt": 1794731800002
+ },
+ {
+  "id": "s_dkdsydgktpdy_23304454",
+  "url": "https://www.postype.com/@dkdsydgktpdy/post/23304454",
+  "title": "밀리 블루레이: 여우비",
+  "author": "여우비",
+  "pMin": 1,
+  "pMax": 1,
+  "time": "2~4시간",
+  "traits": {
+   "kpc": "있음",
+   "era": "현대",
+   "lost": "보통"
+  },
+  "tags": [
+   "공포",
+   "타이만",
+   "현대",
+   "코즈믹 호러",
+   "영화",
+   "레일로드"
+  ],
+  "warns": [
+   "기억 침해",
+   "사생활 강제 관람",
+   "자아·현실 혼란",
+   "메타픽션",
+   "로스트 중간"
+  ],
+  "mood": "fear",
+  "linkStatus": "ok",
+  "system": "CoC",
+  "status": "wish",
+  "prio": 2,
+  "memo": "",
+  "pending": false,
+  "linkCheckedAt": 1794731800000,
+  "createdAt": 1794731800003,
+  "updatedAt": 1794731800003
+ },
+ {
+  "id": "s_shapeof1ove_23296291",
+  "url": "https://www.postype.com/@shapeof1ove/post/23296291",
+  "title": "카인신드롬",
+  "author": "사랑의 형태에 대하여",
+  "pMin": 1,
+  "pMax": 1,
+  "time": "",
+  "traits": {
+   "kpc": "있음",
+   "era": "현대",
+   "lost": "높음"
+  },
+  "tags": [
+   "시리어스",
+   "타이만",
+   "현대",
+   "사이비",
+   "가족",
+   "레일로드"
+  ],
+  "warns": [
+   "사이비",
+   "세뇌",
+   "살해",
+   "유혈",
+   "로스트 매우 높음",
+   "해피엔딩 없음"
+  ],
+  "mood": "",
+  "linkStatus": "ok",
+  "system": "CoC",
+  "status": "wish",
+  "prio": 2,
+  "memo": "",
+  "pending": false,
+  "linkCheckedAt": 1794731800000,
+  "createdAt": 1794731800004,
+  "updatedAt": 1794731800004
+ },
+ {
+  "id": "s_yeong-ryeon_23271828",
+  "url": "https://www.postype.com/@yeong-ryeon/post/23271828",
+  "title": "여명 열차",
+  "author": "패화",
+  "pMin": 1,
+  "pMax": 1,
+  "time": "1~3시간",
+  "traits": {
+   "kpc": "있음",
+   "lost": "확정 로스트 있음"
+  },
+  "tags": [
+   "슬픔",
+   "타이만",
+   "열차",
+   "이별"
+  ],
+  "warns": [
+   "자살 암시",
+   "살해",
+   "폭력",
+   "사고·재난",
+   "확정 로스트"
+  ],
+  "mood": "sad",
+  "linkStatus": "ok",
+  "system": "CoC",
+  "status": "wish",
+  "prio": 2,
+  "memo": "",
+  "pending": false,
+  "linkCheckedAt": 1794731800000,
+  "createdAt": 1794731800005,
+  "updatedAt": 1794731800005
+ },
+ {
+  "id": "s_xxxearendel_23194604",
+  "url": "https://www.postype.com/@xxxearendel/post/23194604",
+  "title": "그날, 파란 해수",
+  "author": "shine",
+  "pMin": 1,
+  "pMax": 1,
+  "time": "4~6시간",
+  "traits": {
+   "kpc": "있음",
+   "era": "현대",
+   "lost": "보통"
+  },
+  "tags": [
+   "공포",
+   "미스터리",
+   "타이만",
+   "현대",
+   "가족 비극",
+   "레일로드"
+  ],
+  "warns": [
+   "사망",
+   "살해",
+   "가정 폭력",
+   "아동 학대",
+   "불쾌한 결말 가능",
+   "로스트 중간"
+  ],
+  "mood": "fear",
+  "linkStatus": "ok",
+  "system": "CoC",
+  "status": "wish",
+  "prio": 2,
+  "memo": "",
+  "pending": false,
+  "linkCheckedAt": 1794731800000,
+  "createdAt": 1794731800006,
+  "updatedAt": 1794731800006
+ },
+ {
+  "id": "s_myochoqovh_22511342",
+  "url": "https://www.postype.com/@myochoqovh/post/22511342",
+  "title": "청색 화상, 그리고 ■",
+  "author": "묘쵸",
+  "pMin": 1,
+  "pMax": 1,
+  "time": "10시간 이상",
+  "traits": {
+   "kpc": "있음"
+  },
+  "tags": [
+   "로맨스",
+   "코미디",
+   "타이만",
+   "학원",
+   "청춘",
+   "여름"
+  ],
+  "warns": [
+   "기존 서사 있는 페어 추천"
+  ],
+  "mood": "love",
+  "linkStatus": "ok",
+  "system": "CoC",
+  "status": "wish",
+  "prio": 2,
+  "memo": "",
+  "pending": false,
+  "linkCheckedAt": 1794731800000,
+  "createdAt": 1794731800007,
+  "updatedAt": 1794731800007
+ },
+ {
+  "id": "s_gdoc_14WVrgL8",
+  "url": "https://docs.google.com/document/d/14WVrgL800zue9JV61e_YPXT9bbwxFl_cr9NZ0Q2Aqfs/edit?usp=sharing",
+  "title": "지푸라기라도 잡고싶은 연인들",
+  "author": "냐냐냐",
+  "pMin": 1,
+  "pMax": 1,
+  "time": "2~4시간",
+  "traits": {
+   "kpc": "있음",
+   "era": "현대",
+   "lost": "낮음"
+  },
+  "tags": [
+   "로맨스",
+   "관계성",
+   "슬픔",
+   "타이만",
+   "현대",
+   "권태기",
+   "이별"
+  ],
+  "warns": [
+   "레일로드",
+   "NTR·환승",
+   "허무한 엔딩",
+   "원치 않은 성관계",
+   "선정적 묘사 (성인가)",
+   "신화생물 독자 해석",
+   "로스트 없음",
+   "기존 서사 있는 페어 추천"
+  ],
+  "mood": "sad",
+  "linkStatus": "ok",
+  "system": "CoC",
+  "status": "wish",
+  "prio": 2,
+  "memo": "",
+  "pending": false,
+  "linkCheckedAt": 1796209179129,
+  "createdAt": 1796209179129,
+  "updatedAt": 1796209179129
+ },
+ {
+  "id": "s_janchigu_23676881",
+  "url": "https://www.postype.com/@janchigu/post/23676881",
+  "title": "X-tra Room",
+  "author": "잔치국수",
+  "pMin": 1,
+  "pMax": 1,
+  "time": "2~4시간",
+  "traits": {
+   "kpc": "있음",
+   "stage": "클로즈드",
+   "era": "현대",
+   "lost": "보통"
+  },
+  "tags": [
+   "코미디",
+   "관계성",
+   "클로즈드",
+   "타이만",
+   "현대",
+   "전 연인",
+   "연말"
+  ],
+  "warns": [
+   "전 연인",
+   "신화생물 독자 해석",
+   "로스트 있음"
+  ],
+  "mood": "fun",
+  "linkStatus": "ok",
+  "system": "CoC",
+  "status": "wish",
+  "prio": 2,
+  "memo": "약칭: 엑룸 · KP ★★ / PL ★ · 추천 기능: 민첩",
+  "pending": false,
+  "linkCheckedAt": 1796209179129,
+  "createdAt": 1796209179130,
+  "updatedAt": 1796209300000
+ }
 ]
