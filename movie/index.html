@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>영화 스케줄표</title>
-<meta name="claude:search" content="여러 사람이 함께 쓰는 월간 달력 형식의 영화 스케줄표. 날짜를 누르고 한 줄에 한 편씩 영화 이름을 적으면 하루에 여러 편을 한 번에 올릴 수 있다. 왓챠파티, 디스코드, 넷플릭스 같은 링크를 붙이면 누르는 버튼이 된다. 달력 보기와 월간 목록 보기가 있다. 흰 바탕에 파란 강조색의 단정한 디자인. 영화 달력, 관람 일정표, movie calendar, shared watch schedule.">
+<meta name="claude:search" content="여러 사람이 함께 쓰는 월간 달력 형식의 영화 스케줄표. 날짜를 누르고 한 줄에 한 편씩 영화 이름을 적으면 하루에 여러 편을 한 번에 올릴 수 있다. 왓챠파티, 디스코드, 넷플릭스 같은 링크를 붙이면 누르는 버튼이 된다. 달력 보기와 월간 목록 보기, 보고 싶은 영화 목록 탭, 지난 영화에 별점과 한줄평을 남기는 탭이 있다. 흰 바탕에 파란 강조색의 단정한 디자인. 영화 달력, 관람 일정표, movie calendar, shared watch schedule.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#16181d);--panel:light-dark(#f5f5f3,#20232a);--ink:light-dark(#1f2126,#eceef2);--soft:light-dark(#62656e,#a9adb8);--line:light-dark(#e3e3df,#343843);--field:light-dark(#fff,#16181d);--key:light-dark(#3454d1,#93a6ff);--onkey:light-dark(#fff,#12151f);--t1:light-dark(#e9edfc,#29304d);--t2:light-dark(#c9d3f8,#3b4678);--red:light-dark(#c93a34,#ff938c)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181d);--panel:light-dark(#f5f5f3,#20232a);--ink:light-dark(#1f2126,#eceef2);--soft:light-dark(#62656e,#a9adb8);--line:light-dark(#e3e3df,#343843);--field:light-dark(#fff,#16181d);--key:light-dark(#3454d1,#93a6ff);--onkey:light-dark(#fff,#12151f);--t1:light-dark(#e9edfc,#29304d);--t2:light-dark(#c9d3f8,#3b4678);--red:light-dark(#c93a34,#ff938c);--star:light-dark(#b26a00,#ffc857)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
@@ -28,12 +28,13 @@ label{display:block;font-size:14px;font-weight:600}label input{margin-top:4px}
 <main>
 <style>
 main{max-width:1240px;margin:auto;padding:18px 16px 90px}
-header{display:grid;grid-template:'h t' 'm n'/minmax(0,1fr) auto;align-items:center;gap:8px 14px;margin-bottom:12px}h1{grid-area:h}#month{grid-area:m}nav{grid-area:n;justify-self:end}.tabs{grid-area:t}
+header{display:grid;grid-template:'h t' 'g g' 'm n'/minmax(0,1fr) auto;align-items:center;gap:8px 14px;margin-bottom:14px;min-height:0}h1{grid-area:h;line-height:44px}#month{grid-area:m}#move{grid-area:n;justify-self:end}#mode{grid-area:t}#tabs{grid-area:g}
 h1{font-size:18px;font-weight:700;color:var(--soft)}
 #month{font-size:clamp(26px,5vw,34px);font-weight:750;line-height:1.1;white-space:nowrap}
-nav{display:flex;gap:4px}nav button{background:var(--panel)}#prev,#next{width:44px;padding:0;font-size:22px}
+#move{display:flex;gap:4px}#move button{background:var(--panel)}#prev,#next{width:44px;padding:0;font-size:22px}
 .tabs{display:flex;background:var(--panel);border-radius:8px}
 .tabs button{flex:1}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#tabs{display:flex;border-bottom:1px solid var(--line)}#tabs a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);text-decoration:none;font-weight:600;padding:0 6px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}#tabs a[aria-current]{color:var(--ink);border-color:var(--key)}
 #note{background:var(--t1);padding:10px 14px;border-radius:8px;margin-bottom:12px}
 .wrap{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .dow,#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -56,7 +57,7 @@ nav{display:flex;gap:4px}nav button{background:var(--panel)}#prev,#next{width:44
 .film{display:block;font-size:13px;line-height:20px;padding:0 5px;border-radius:4px;background:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [aria-pressed=true] .film{background:var(--bg)}
 .more{display:block;font-size:13px;color:var(--soft);padding-left:5px}}
-@media(min-width:960px){.wrap{grid-template-columns:minmax(0,1fr) 370px;align-items:start}header{grid-template:'h m n t'/auto minmax(0,1fr) auto auto}}
+@media(min-width:960px){.wrap{grid-template-columns:minmax(0,1fr) 370px;align-items:start}header{grid-template:'h g g' 'm n t'/minmax(0,1fr) auto auto}#tabs{justify-self:end}#tabs a{flex:none;padding:0 20px}}
 /* 월간 목록 */
 #agenda section{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
 #agenda section>button{padding:4px;text-align:left;align-self:start;line-height:1.35}#agenda small{display:block;font-size:14px;color:var(--soft);font-weight:400}
@@ -66,9 +67,10 @@ nav{display:flex;gap:4px}nav button{background:var(--panel)}#prev,#next{width:44
 </style>
 <header>
 <h1>영화 스케줄표</h1>
+<nav id="tabs" aria-label="화면"><a href="#schedule">스케줄</a><a href="#wish">보고 싶은 영화</a><a href="#reviews">한줄평</a></nav>
 <h2 id="month" aria-live="polite"></h2>
-<nav aria-label="달 이동"><button id="prev" aria-label="이전 달">‹</button><button id="now">오늘</button><button id="next" aria-label="다음 달">›</button></nav>
-<div class="tabs"><button id="vcal" aria-pressed="true">달력</button><button id="vlist" aria-pressed="false">목록</button></div>
+<div id="move" role="group" aria-label="달 이동"><button id="prev" aria-label="이전 달">‹</button><button id="now">오늘</button><button id="next" aria-label="다음 달">›</button></div>
+<div class="tabs" id="mode"><button id="vcal" aria-pressed="true">달력</button><button id="vlist" aria-pressed="false">목록</button></div>
 </header>
 <p id="note" role="status">일정을 불러오는 중이에요…</p>
 <div class="wrap" id="wrap">
@@ -77,15 +79,17 @@ nav{display:flex;gap:4px}nav button{background:var(--panel)}#prev,#next{width:44
 <div id="agenda" hidden></div>
 </section>
 <style>
-#day{background:var(--panel);border-radius:12px;padding:16px}
-#day h3{font-size:21px;line-height:1.2}#total{color:var(--soft);font-weight:500;font-size:17px;margin-left:6px}
-#add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px 0 6px}
-#lines{grid-column:1/-1;min-height:92px;max-height:320px;resize:vertical;field-sizing:content;line-height:1.5}
-#add .wide{grid-column:1/-1}#add label{grid-column:1/-1;font-weight:400;color:var(--soft)}#add b{color:var(--ink)}
-#rows>li{border-top:1px solid var(--line)}
+#day,.box{background:var(--panel);border-radius:12px;padding:16px}
+h3{font-size:21px;line-height:1.2}#total{color:var(--soft);font-weight:500;font-size:17px;margin-left:6px}#wtotal{color:var(--soft);font-weight:500;font-size:17px;margin-left:6px}
+#add,#wadd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px 0 6px}
+#lines,#wlines{grid-column:1/-1;min-height:92px;max-height:320px;resize:vertical;field-sizing:content;line-height:1.5}
+#add .wide,#wadd .wide{grid-column:1/-1}#add label,#wadd label{grid-column:1/-1;font-weight:400;color:var(--soft)}#add b,#wadd b{color:var(--ink)}
+#rows>li,#wrows>li{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:6px;align-items:start;padding:4px 0}
 .row time,.row b,.row i{padding-top:10px}.row time{color:var(--soft);font-variant-numeric:tabular-nums;font-size:15px}
 .row b{display:block;overflow-wrap:anywhere;line-height:1.4;padding-bottom:4px}.row i{display:block;padding:0 0 6px;font-style:normal;font-size:14px;line-height:1.4;color:var(--soft);overflow-wrap:anywhere}
+#wrows .row{grid-template-columns:minmax(0,1fr) auto auto}#wrows .plan{background:var(--t1);padding:0 10px}#wadd{margin:0}#wname{line-height:44px}.edit strong{grid-column:1/-1;font-size:17px;overflow-wrap:anywhere}
+.avg{color:var(--star);font-weight:600;white-space:nowrap}
 .row button{color:var(--key);font-size:15px;padding:0 6px}.wait{opacity:.55}
 .links{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 8px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--t1);color:var(--key);font-weight:600;font-size:15px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
@@ -106,6 +110,39 @@ nav{display:flex;gap:4px}nav button{background:var(--panel)}#prev,#next{width:44
 </form>
 <ul id="rows"></ul>
 </section>
+</div>
+<style>
+@media(min-width:960px){#wish{grid-template-columns:minmax(0,1fr) 370px}#wish .box{order:2}}
+#tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:6px}#tools button{background:var(--panel)}#tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#past>section{border-top:1px solid var(--line);padding:14px 0 4px}
+#past h3{font-size:17px;margin-bottom:4px}#past h3 small{font-weight:500;color:var(--soft);font-size:15px;margin-left:6px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);column-gap:40px}
+.card{padding:8px 0 14px}.top{display:flex;gap:10px;align-items:center;justify-content:space-between}.top b{font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.top button{background:var(--t1);color:var(--key);flex:none;font-size:15px}
+.rev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}
+.rev span{color:var(--star);font-size:15px;line-height:24px;padding-top:10px;letter-spacing:1px;white-space:nowrap}.rev p{padding:10px 0;overflow-wrap:anywhere}.rev small{color:var(--soft);font-size:14px;margin-left:8px}.rev button{font-size:15px;color:var(--key);padding:0 6px}
+.stars{border:0;margin:0;padding:0;grid-column:1/-1;display:flex}.stars legend{font-size:14px;font-weight:600;padding:0}
+.stars label{width:48px;height:48px;display:grid;place-items:center;font-size:34px;line-height:1;color:var(--line);cursor:pointer;position:relative}
+.stars input{position:absolute;inset:0;height:100%;margin:0;opacity:0;cursor:pointer}
+.stars label:has(input:checked),.stars label:has(~label input:checked){color:var(--star)}.stars label:has(:focus-visible){outline:2px solid var(--key);border-radius:8px}
+#more{width:100%;background:var(--panel);margin-top:12px}
+@media(min-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#past>section{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px}#past h3{padding-top:16px}#past h3 small{display:block;margin:0}}
+</style>
+<div class="wrap" id="wish" hidden>
+<section class="box" aria-label="보고 싶은 영화 적기">
+<form id="wadd" autocomplete="off">
+<label for="wlines"><b>한 줄에 한 편씩</b> 적어 주세요.</label>
+<textarea id="wlines" maxlength="3000" placeholder="보고 싶은 영화 이름"></textarea>
+<input id="wlink" class="wide" inputmode="url" maxlength="600" placeholder="링크 (예고편, 넷플릭스…)" aria-label="링크">
+<input id="wby" maxlength="20" placeholder="닉네임" aria-label="적는 사람">
+<button id="wsave" class="go" disabled>적기</button>
+</form>
+</section>
+<section aria-labelledby="wname"><h3><span id="wname">보고 싶은 영화</span><span id="wtotal"></span></h3><p class="none" id="wnone">아직 적힌 영화가 없어요.</p><ul id="wrows"></ul></section>
+</div>
+<div id="reviews" hidden>
+<div id="tools"><input id="q" type="search" placeholder="영화 이름 찾기" aria-label="영화 이름 찾기"><button id="todo" aria-pressed="false">평가 없는 것만</button></div>
+<p class="none" id="rnone"></p><div id="past"></div><button id="more" hidden>더 보기</button>
 </div>
 </main>
 <div id="toast" role="status" hidden><span id="msg"></span><button id="undo">되돌리기</button></div>
@@ -131,10 +168,16 @@ function site(u){const x=new URL(u),h=x.hostname.replace(/^www\./,''),f=SITES.fi
   return !f?h:f[1]==='왓챠'&&/part(y|ies)/i.test(x.hostname+x.pathname)?'왓챠파티':f[1]}
 function linkRow(f){if(!f.links.length)return null;const d=el('div','links');
   f.links.forEach(u=>{const a=el('a','',site(u));a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',`${f.title} ${site(u)} 열기`);d.append(a)});return d}
+// 기록 종류: film(달력), wish(보고 싶은 영화), rev(평가). kind가 없는 옛 기록은 film이다.
 const clean=(id,v)=>{const s=(k,n)=>typeof v?.[k]==='string'?v[k].slice(0,n):'';
-  const f={id:String(id),title:s('title',120),date:s('date',10),time:s('time',5),by:s('by',20),memo:s('memo',120),links:urls(Array.isArray(v?.links)?v.links.join(' '):''),at:+v?.at||0};
-  return f.title&&/^\d{4}-\d\d-\d\d$/.test(f.date)?f:null};
-const body=({title,date,time,by,memo,links,at})=>({title,date,time,by,memo,links,at});
+  const f={id:String(id),kind:s('kind',4)||'film',by:s('by',20),at:+v?.at||0};
+  if(f.kind==='rev'){const n=Math.round(+v.star);return s('film',60)&&n>=1&&n<=5?{...f,film:s('film',60),star:n,text:s('text',120)}:null}
+  Object.assign(f,{title:s('title',120),memo:s('memo',120),links:urls(Array.isArray(v?.links)?v.links.join(' '):'')});
+  if(!f.title)return null;
+  if(f.kind==='wish')return f;
+  f.date=s('date',10);f.time=s('time',5);
+  return f.kind==='film'&&/^\d{4}-\d\d-\d\d$/.test(f.date)?f:null};
+const body=({id,wait,...v})=>v;
 
 /* ---------- 저장소 ---------- */
 function claudeStore(db){
@@ -165,7 +208,10 @@ function sheetStore(){
       if(late.length){late.forEach(p=>p.told=1);toast('아직 저장이 확인되지 않았어요. 새로고침해서 확인해 주세요.')}
     }catch(e){console.error(e);if(!seen)bad(e)}};
   const send=async e=>{const p={k:uid(),e};
-    await fetch(LINK.form+'/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({[LINK.entry]:JSON.stringify(p)})});
+    const post=()=>fetch(LINK.form+'/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({[LINK.entry]:JSON.stringify(p)})});
+    await post();
+    // 시트에 숫자 응답 하나만 있으면 열이 숫자로 판정돼 첫 글자 기록이 안 읽힌다. 처음 한 번만 같은 기록을 더 보낸다(같은 k라 한 번으로 친다).
+    if(!log.length)await post();
     sent.push({...p,t:Date.now()});apply();[1500,4000,9000,20000,42000].forEach(t=>setTimeout(pull,t))};
   return{watch(a,b){ok=a;bad=b;pull();setInterval(()=>{if(!document.hidden)pull()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})},
     put:fs=>send(fs.map(f=>({id:f.id,...body(f)}))),del:ids=>send(ids.map(id=>({id,x:1})))};
@@ -173,7 +219,7 @@ function sheetStore(){
 
 /* ---------- 화면 ---------- */
 const T=new Date();
-let sel=key(T),y=T.getFullYear(),m=T.getMonth(),view='cal',films=[],store=null,edit=null,ready=false,timer,back=null;
+let sel=key(T),y=T.getFullYear(),m=T.getMonth(),view='cal',all=[],films=[],wishes=[],revs=new Map(),store=null,edit=null,tab='schedule',shown=10,last='',ready=false,timer,back=null;
 const on=d=>films.filter(f=>f.date===d).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||a.at-b.at);
 function note(t){$('note').textContent=t||'';$('note').hidden=!t}
 function toast(t,fn){$('msg').textContent=t;back=fn||null;$('undo').hidden=!fn;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
@@ -189,11 +235,25 @@ function line(s){
   return{time:'',title:s.slice(0,120)};
 }
 // 줄 안의 주소는 그 영화에, 주소만 있는 줄은 바로 위 영화에 붙인다. 링크 칸은 모든 영화에 붙는다.
-function lines(){const out=[],all=urls($('link').value);let lead=[];
-  for(const s of $('lines').value.split('\n')){const us=urls(s),f=line(us.length?s.replace(URLS,' '):s);
+function lines(a,b,timed){const out=[],every=urls($(b).value);let lead=[];
+  for(const s of $(a).value.split('\n')){const us=urls(s),t=us.length?s.replace(URLS,' '):s,f=timed?line(t):{title:t.trim().replace(/^[-•*·]\s+/,'').slice(0,120)};
     if(f.title){out.push({...f,links:[...lead,...us]});lead=[]}else if(us.length)out.length?out.at(-1).links.push(...us):lead.push(...us)}
-  out.forEach(f=>f.links=[...new Set([...f.links,...all])].slice(0,5));return out}
-function count(){const n=lines().length;$('save').textContent=n>1?`${n}편 적기`:'적기';$('save').disabled=!ready||!n}
+  out.forEach(f=>f.links=[...new Set([...f.links,...every])].slice(0,5));return out}
+// 적는 칸 두 곳(달력, 보고 싶은 영화)을 같은 방식으로 움직인다.
+function adder(form,ta,link,by,btn,timed,make){
+  const n=()=>lines(ta,link,timed),count=()=>{const c=n().length;$(btn).textContent=c>1?`${c}편 적기`:'적기';$(btn).disabled=!ready||!c};
+  $(ta).oninput=count;
+  $(ta).onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!e.isComposing){e.preventDefault();$(form).requestSubmit()}};
+  $(form).onsubmit=async e=>{e.preventDefault();if($(btn).disabled)return;
+    const who=$(by).value.trim(),at=Date.now(),fs=n().map((f,i)=>({id:uid()+i,...f,by:who,memo:'',at:at+i,...make()}));
+    $(btn).disabled=true;me(who);
+    if(await run(()=>store.put(fs),`${fs.length}편을 적었어요.`,()=>run(()=>store.del(fs.map(f=>f.id)))))$(ta).value=$(link).value='';
+    count()};
+  return count}
+function me(v){try{localStorage.setItem('film-by',v)}catch{}['by','wby'].forEach(i=>$(i).value=v)}
+const mine=()=>$('by').value.trim();
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const avg=f=>{const a=revs.get(f.id);return a?.length?`★ ${(a.reduce((s,r)=>s+r.star,0)/a.length).toFixed(1)}`:''};
 
 function calendar(){
   $('month').textContent=`${y}년 ${m+1}월`;
@@ -219,34 +279,86 @@ function calendar(){
   $('cal').hidden=view!=='cal';$('agenda').hidden=view==='cal';$('wrap').classList.toggle('listing',view!=='cal');
   $('vcal').setAttribute('aria-pressed',view==='cal');$('vlist').setAttribute('aria-pressed',view!=='cal');
 }
+const open=(e,box)=>{edit=e;$(box).replaceChildren();draw();document.querySelector('.edit input,.edit button')?.focus()};
+const shut=()=>{edit=null;['rows','wrows','past'].forEach(i=>$(i).replaceChildren());draw()};
+const busy=i=>edit&&$(i).querySelector('.edit'); // 고치는 중에는 입력칸을 건드리지 않는다
+function info(f){const t=el('div'),a=linkRow(f),sub=[f.by,f.memo].filter(Boolean).join(' · '),g=f.kind==='film'&&avg(f);
+  t.append(el('b','',f.title));
+  if(sub||g){const i=el('i','',sub);if(g){if(sub)i.append(' · ');i.append(el('span','avg',g))}t.append(i)}
+  if(a)t.append(a);return t}
+function fix(f,go){const x=el('button','',f.wait?'저장 중':'수정');x.type='button';x.setAttribute('aria-label',`${f.title||'평가'} 수정`);x.onclick=go;return x}
 function day(){
   const d=parse(sel),fs=on(sel);
   $('dayname').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${W[d.getDay()]}요일`;
   $('total').textContent=fs.length?fs.length+'편':'';
-  if(edit&&$('rows').querySelector('.edit'))return; // 고치는 중에는 입력칸을 건드리지 않는다
-  $('rows').replaceChildren(...fs.map(f=>{
-    const li=el('li');if(edit?.id===f.id){li.append(editor(f));return li}
-    const b=el('div','row'+(f.wait?' wait':'')),t=el('div'),x=el('button','',f.wait?'저장 중':'수정'),a=linkRow(f);x.type='button';
-    t.append(el('b','',f.title));const sub=[f.by,f.memo].filter(Boolean).join(' · ');if(sub)t.append(el('i','',sub));if(a)t.append(a);
-    x.setAttribute('aria-label',`${f.title} 수정`);
-    x.onclick=()=>{edit={id:f.id};$('rows').replaceChildren();day();$('e-title').focus()};
-    b.append(el('time','',f.time||'–'),t,x);
+  if(busy('rows'))return;
+  $('rows').replaceChildren(...fs.map(f=>{const li=el('li');
+    if(edit?.id===f.id){li.append(editor(f,FILM));return li}
+    const b=el('div','row'+(f.wait?' wait':''));b.append(el('time','',f.time||'–'),info(f),fix(f,()=>open({id:f.id},'rows')));
     li.append(b);return li}));
 }
-const E=['title','links','date','time','by','memo'];
-function editor(f){
-  const w=el('form','edit'),v=edit.v||f;w.autocomplete='off';
-  const add=(k,name,type,max,cls)=>{const l=el('label',cls,name),i=el('input');i.id='e-'+k;i.type=type;i.value=Array.isArray(v[k])?v[k].join(' '):v[k]||'';if(max)i.maxLength=max;if(k==='title'||k==='date')i.required=true;l.append(i);w.append(l)};
-  add('title','영화 이름','text',120,'full');add('links','링크 (여러 개면 한 칸 띄어서)','text',2600,'full');add('date','날짜','date');add('time','시간','time');add('by','적은 사람','text',20);add('memo','메모','text',120);
-  const r=el('div'),s=el('button','go','저장'),c=el('button','','취소'),x=el('button','del','삭제');c.type=x.type='button';r.append(s,c,x);w.append(r);
-  const close=()=>{edit=null;$('rows').replaceChildren();draw()};
-  c.onclick=close;
-  w.onsubmit=async e=>{e.preventDefault();const n={...f,...Object.fromEntries(E.map(k=>[k,$('e-'+k).value.trim()]))};n.links=urls(n.links);if(!n.title||!n.date)return;
-    s.disabled=true;if(await run(()=>store.put([n]),'수정했어요.',()=>run(()=>store.put([f]))))close();else s.disabled=false};
-  x.onclick=async()=>{x.disabled=true;if(await run(()=>store.del([f.id]),'삭제했어요.',()=>run(()=>store.put([f]))))close();else x.disabled=false};
-  return w;
+function wish(){
+  $('wtotal').textContent=wishes.length?wishes.length+'편':'';$('wnone').hidden=wishes.length>0;
+  if(busy('wrows'))return;
+  $('wrows').replaceChildren(...wishes.map(f=>{const li=el('li');
+    if(edit?.id===f.id){li.append(edit.plan?editor({...f,date:key(new Date()),time:''},PLAN,{kind:'film'}):editor(f,WISH));return li}
+    const b=el('div','row'+(f.wait?' wait':'')),p=el('button','plan','날짜 정하기');p.type='button';p.setAttribute('aria-label',`${f.title} 날짜 정하기`);
+    p.onclick=()=>open({id:f.id,plan:1},'wrows');b.append(info(f),p,fix(f,()=>open({id:f.id},'wrows')));
+    li.append(b);return li}));
 }
-const draw=()=>{calendar();day()};
+function reviews(){
+  const n=new Date(),t=key(n),h=p2(n.getHours())+':'+p2(n.getMinutes()),q=$('q').value.trim().toLowerCase(),todo=$('todo').getAttribute('aria-pressed')==='true';
+  const past=films.filter(f=>f.date<t||f.date===t&&(!f.time||f.time<=h));
+  const hit=past.filter(f=>(!q||f.title.toLowerCase().includes(q))&&(!todo||!revs.get(f.id)?.length||edit?.film===f.id));
+  const days=[...new Set(hit.map(f=>f.date))].sort().reverse();
+  $('rnone').hidden=hit.length>0;$('rnone').textContent=!past.length?'아직 지난 영화가 없어요. 달력에 적은 영화는 시간이 지나면 여기에 나와요.':q?'찾는 영화가 없어요.':'모든 영화에 평가가 있어요.';
+  $('more').hidden=days.length<=shown;
+  if(busy('past'))return;
+  $('past').replaceChildren(...days.slice(0,shown).map(k=>{
+    const d=parse(k),s=el('section'),h3=el('h3','',`${d.getMonth()+1}월 ${d.getDate()}일 ${W[d.getDay()]}`),c=el('div','cards'),fs=on(k).filter(f=>hit.includes(f));
+    h3.append(el('small','',d.getFullYear()!==n.getFullYear()?`${d.getFullYear()}년 · ${fs.length}편`:fs.length+'편'));
+    c.append(...fs.map(f=>{const x=el('div','card'),o=el('div','top'),l=el('div'),rs=revs.get(f.id)||[];l.append(el('b','',f.title));
+      if(rs.length)l.append(' ',el('span','avg',avg(f)));
+      const b=el('button','','평가 남기기');b.type='button';b.setAttribute('aria-label',`${f.title} 평가 남기기`);b.onclick=()=>open({film:f.id},'past');
+      o.append(l,b);x.append(o);
+      rs.forEach(r=>{if(edit?.id===r.id){x.append(rater(r,f));return}
+        const w=el('div','rev'+(r.wait?' wait':'')),st=el('span','',stars(r.star)),p=el('p','',r.text||'');st.setAttribute('aria-label',`별 ${r.star}개`);st.setAttribute('role','img');
+        p.append(el('small','',r.by||'이름 없음'));w.append(st,p,fix(r,()=>open({id:r.id,film:f.id},'past')));x.append(w)});
+      if(edit?.film===f.id&&!edit.id)x.append(rater(null,f));
+      return x}));
+    s.append(h3,c);return s}));
+}
+const N={title:['영화 이름','text',120,'full'],links:['링크 (여러 개면 한 칸 띄어서)','text',2600,'full'],date:['날짜','date'],time:['시간','time'],by:['적은 사람','text',20],memo:['메모','text',120]};
+const FILM=['title','links','date','time','by','memo'],WISH=['title','links','by','memo'],PLAN=['date','time'];
+const vals=()=>{const o={};document.querySelectorAll('.edit [name]').forEach(i=>{if(i.type!=='radio')o[i.name]=i.value.trim();else if(i.checked)o[i.name]=+i.value});return o};
+function field(k,v,[name,type,max,cls],need){const l=el('label',cls,name),i=el('input');i.id='e-'+k;i.name=k;i.type=type;i.value=Array.isArray(v)?v.join(' '):v||'';if(max)i.maxLength=max;i.required=!!need;l.append(i);return l}
+function foot(w,save,del){const r=el('div'),s=el('button','go',save),c=el('button','','취소');c.type='button';c.onclick=shut;r.append(s,c);
+  if(del){const x=el('button','del','삭제');x.type='button';x.onclick=async()=>{x.disabled=true;if(await run(()=>store.del([del.id]),'삭제했어요.',()=>run(()=>store.put([del]))))shut();else x.disabled=false};r.append(x)}
+  w.append(r);return s}
+function editor(f,ks,to){
+  const w=el('form','edit'),v={...f,...edit.v};w.autocomplete='off';
+  if(to)w.append(el('strong','',f.title));w.append(...ks.map(k=>field(k,v[k],N[k],k==='title'||k==='date')));
+  const s=foot(w,to?'달력에 넣기':'저장',to?null:f);
+  w.onsubmit=async e=>{e.preventDefault();const n={...f,...vals(),...to};if('links' in vals())n.links=urls(n.links);if(!n.title||to&&!n.date)return;
+    s.disabled=true;const was=all.find(x=>x.id===f.id)||f;
+    if(await run(()=>store.put([n]),to?`${n.title}: 달력으로 옮겼어요.`:'수정했어요.',()=>run(()=>store.put([was]))))shut();else s.disabled=false};
+  return w}
+function rater(r,f){
+  const w=el('form','edit'),v={star:0,text:'',by:mine(),...r,...edit.v},g=el('fieldset','stars');w.autocomplete='off';
+  g.append(el('legend','','별점'),...[1,2,3,4,5].map(n=>{const l=el('label','','★'),i=el('input');i.type='radio';i.name='star';i.value=n;i.required=true;i.checked=v.star===n;i.setAttribute('aria-label',`별 ${n}개`);l.append(i);return l}));
+  w.append(g,field('text',v.text,['한줄평','text',120,'full']),field('by',v.by,['닉네임','text',20,'full']));
+  const s=foot(w,r?'저장':'평가 남기기',r);
+  w.onsubmit=async e=>{e.preventDefault();const x=vals();if(!x.star)return;s.disabled=true;if(!r)me(x.by);
+    const n={at:Date.now(),id:uid(),...r,kind:'rev',film:f.id,...x};
+    if(await run(()=>store.put([n]),r?'수정했어요.':'평가를 남겼어요.',()=>run(()=>r?store.put([r]):store.del([n.id]))))shut();else s.disabled=false};
+  return w}
+const draw=()=>{calendar();day();wish();reviews()};
+function take(a){const k=JSON.stringify(a);if(k===last)return;last=k;all=a;
+  films=a.filter(f=>f.kind==='film');wishes=a.filter(f=>f.kind==='wish').sort((x,y)=>y.at-x.at);revs=new Map();
+  a.filter(f=>f.kind==='rev').sort((x,y)=>x.at-y.at).forEach(f=>revs.set(f.film,[...revs.get(f.film)||[],f]));draw()}
+function route(){const h=location.hash.slice(1),t=h==='wish'||h==='reviews'?h:'schedule';if(t!==tab&&edit)shut();tab=t;
+  document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('wrap').hidden=$('month').hidden=$('move').hidden=$('mode').hidden=t!=='schedule';$('wish').hidden=t!=='wish';$('reviews').hidden=t!=='reviews'}
 function pick(k){if(k!==sel){edit=null;$('rows').replaceChildren()}sel=k;const d=parse(k);y=d.getFullYear();m=d.getMonth();draw()}
 function move(n){const d=new Date(y,m+n,1);y=d.getFullYear();m=d.getMonth();calendar()}
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.d)};
@@ -254,30 +366,26 @@ $('agenda').onclick=e=>{const b=e.target.closest('button');if(b){if(innerWidth<9
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('now').onclick=()=>pick(key(new Date()));
 $('vcal').onclick=()=>{view='cal';calendar()};$('vlist').onclick=()=>{view='list';calendar()};
 $('undo').onclick=()=>{$('toast').hidden=true;back?.()};
-$('lines').oninput=count;
-$('lines').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!e.isComposing){e.preventDefault();$('add').requestSubmit()}};
-$('add').onsubmit=async e=>{
-  e.preventDefault();if($('save').disabled)return;
-  const by=$('by').value.trim(),at=Date.now(),date=sel,fs=lines().map((f,i)=>({id:uid()+i,...f,date,by,memo:'',at:at+i}));
-  $('save').disabled=true;try{localStorage.setItem('film-by',by)}catch{}
-  if(await run(()=>store.put(fs),`${fs.length}편을 적었어요.`,()=>run(()=>store.del(fs.map(f=>f.id)))))$('lines').value=$('link').value='';
-  count();
-};
+const count=[adder('add','lines','link','by','save',true,()=>({kind:'film',date:sel})),adder('wadd','wlines','wlink','wby','wsave',false,()=>({kind:'wish'}))];
+$('q').oninput=()=>{shown=10;reviews()};$('more').onclick=()=>{shown+=10;reviews()};
+$('todo').onclick=()=>{const b=$('todo');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');shown=10;reviews()};
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+const KEEP=['lines','link','by','wlines','wlink','wby','q'];
 async function start(s={}){
-  try{$('by').value=localStorage.getItem('film-by')||''}catch{}
-  if(s.sel){({sel,y,m,view,edit}=s);$('lines').value=s.text||'';$('link').value=s.link||'';$('by').value=s.by||''}
-  draw();count();
+  try{const v=localStorage.getItem('film-by')||'';$('by').value=$('wby').value=v}catch{}
+  if(s.sel){({sel,y,m,view,edit}=s);KEEP.forEach(i=>$(i).value=s.f?.[i]||'')}
+  route();draw();count.forEach(f=>f());
   const slow=setTimeout(()=>note('일정을 불러오는 데 시간이 걸리고 있어요. 계속 안 되면 새로고침해 주세요.'),10000);
   if(LINK.form&&!LINK.sheet){clearTimeout(slow);note('저장할 곳을 연결하고 있어요. 조금 뒤부터 적을 수 있어요.');return}
   if(LINK.sheet)store=sheetStore();
   else{let db=null;try{db=await window.claude?.use?.('db')}catch(e){console.error(e)}
     if(!db){clearTimeout(slow);note('지금은 일정을 불러올 수 없어요. Claude에 로그인한 상태로 열어 주세요.');return}
     store=claudeStore(db)}
-  store.watch(a=>{clearTimeout(slow);note('');films=a;if(!ready){ready=true;count()}draw()},
+  store.watch(a=>{clearTimeout(slow);note('');take(a);if(!ready){ready=true;count.forEach(f=>f())}},
     e=>{clearTimeout(slow);console.error(e);note('일정을 불러오지 못했어요. 새로고침해 주세요.')});
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({sel,y,m,view,text:$('lines').value,link:$('link').value,by:$('by').value,edit:edit&&$('e-title')?{id:edit.id,v:Object.fromEntries(E.map(k=>[k,$('e-'+k).value]))}:null}));
+hot?.snapshot?.(()=>({sel,y,m,view,f:Object.fromEntries(KEEP.map(i=>[i,$(i).value])),edit:edit&&document.querySelector('.edit')?{...edit,v:vals()}:null}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
