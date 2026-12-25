@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>영화 스케줄표</title>
+<meta name="claude:search" content="여러 사람이 함께 쓰는 월간 달력 형식의 영화 스케줄표. 날짜를 누르고 한 줄에 한 편씩 영화 이름을 적으면 하루에 여러 편을 한 번에 올릴 수 있다. 왓챠파티, 디스코드, 넷플릭스 같은 링크를 붙이면 누르는 버튼이 된다. 달력 보기와 월간 목록 보기가 있다. 흰 바탕에 파란 강조색의 단정한 디자인. 영화 달력, 관람 일정표, movie calendar, shared watch schedule.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181d);--panel:light-dark(#f5f5f3,#20232a);--ink:light-dark(#1f2126,#eceef2);--soft:light-dark(#62656e,#a9adb8);--line:light-dark(#e3e3df,#343843);--field:light-dark(#fff,#16181d);--key:light-dark(#3454d1,#93a6ff);--onkey:light-dark(#fff,#12151f);--t1:light-dark(#e9edfc,#29304d);--t2:light-dark(#c9d3f8,#3b4678);--red:light-dark(#c93a34,#ff938c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:8px;background:none;padding:0 12px;font-weight:600}
+input,textarea{display:block;width:100%;font-size:16px;font-weight:400;background:var(--field);border:1px solid light-dark(#8d9099,#6c717e);border-radius:8px;padding:10px;-webkit-appearance:none;appearance:none}
+input{height:44px}
+label{display:block;font-size:14px;font-weight:600}label input{margin-top:4px}
+:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.go{background:var(--key);color:var(--onkey)}.go:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+main{max-width:1240px;margin:auto;padding:18px 16px 90px}
+header{display:grid;grid-template:'h t' 'm n'/minmax(0,1fr) auto;align-items:center;gap:8px 14px;margin-bottom:12px}h1{grid-area:h}#month{grid-area:m}nav{grid-area:n;justify-self:end}.tabs{grid-area:t}
+h1{font-size:18px;font-weight:700;color:var(--soft)}
+#month{font-size:clamp(26px,5vw,34px);font-weight:750;line-height:1.1;white-space:nowrap}
+nav{display:flex;gap:4px}nav button{background:var(--panel)}#prev,#next{width:44px;padding:0;font-size:22px}
+.tabs{display:flex;background:var(--panel);border-radius:8px}
+.tabs button{flex:1}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#note{background:var(--t1);padding:10px 14px;border-radius:8px;margin-bottom:12px}
+.wrap{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.dow,#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow span{text-align:center;font-size:14px;color:var(--soft);padding:4px 0}
+.dow span:first-child,.sun .n{color:var(--red)}
+#grid{border-top:1px solid var(--line)}
+#grid button{border-radius:0;border-bottom:1px solid var(--line);min-height:58px;padding:4px 3px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:400;text-align:left}
+#grid button[aria-pressed=true]{background:var(--t1);border-radius:8px;box-shadow:inset 0 0 0 2px var(--key)}
+#grid :focus-visible{outline-offset:-4px}
+.n{font-weight:600;font-size:15px;min-width:24px;height:24px;line-height:24px;text-align:center}
+.out .n{opacity:.4}#grid .today .n{background:var(--ink);color:var(--bg);border-radius:12px}
+.cnt{font-size:13px;font-weight:600;line-height:20px;border-radius:10px;padding:0 6px;background:var(--t1);white-space:nowrap}
+.cnt.b{background:var(--t2)}.cnt.c{background:var(--key);color:var(--onkey)}
+[aria-pressed=true] .cnt.a{background:var(--bg)}
+.film,.more{display:none}
+@media(min-width:680px){
+#grid button{min-height:132px;align-items:stretch;padding:5px;gap:2px;border-right:1px solid var(--line)}#grid button:nth-child(7n){border-right:0}
+#grid button:hover{background:var(--panel)}#grid button[aria-pressed=true]:hover{background:var(--t1)}
+.n{align-self:flex-start}.cnt{display:none}
+.film{display:block;font-size:13px;line-height:20px;padding:0 5px;border-radius:4px;background:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[aria-pressed=true] .film{background:var(--bg)}
+.more{display:block;font-size:13px;color:var(--soft);padding-left:5px}}
+@media(min-width:960px){.wrap{grid-template-columns:minmax(0,1fr) 370px;align-items:start}header{grid-template:'h m n t'/auto minmax(0,1fr) auto auto}}
+/* 월간 목록 */
+#agenda section{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
+#agenda section>button{padding:4px;text-align:left;align-self:start;line-height:1.35}#agenda small{display:block;font-size:14px;color:var(--soft);font-weight:400}
+#agenda li{padding:5px 0;overflow-wrap:anywhere}#agenda time{color:var(--soft);font-variant-numeric:tabular-nums;margin-right:8px}
+.none{color:var(--soft);padding:14px 2px}
+@media(max-width:959px){.listing #day{display:none}}
+</style>
+<header>
+<h1>영화 스케줄표</h1>
+<h2 id="month" aria-live="polite"></h2>
+<nav aria-label="달 이동"><button id="prev" aria-label="이전 달">‹</button><button id="now">오늘</button><button id="next" aria-label="다음 달">›</button></nav>
+<div class="tabs"><button id="vcal" aria-pressed="true">달력</button><button id="vlist" aria-pressed="false">목록</button></div>
+</header>
+<p id="note" role="status">일정을 불러오는 중이에요…</p>
+<div class="wrap" id="wrap">
+<section aria-label="영화 일정">
+<div id="cal"><div class="dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="grid"></div></div>
+<div id="agenda" hidden></div>
+</section>
+<style>
+#day{background:var(--panel);border-radius:12px;padding:16px}
+#day h3{font-size:21px;line-height:1.2}#total{color:var(--soft);font-weight:500;font-size:17px;margin-left:6px}
+#add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px 0 6px}
+#lines{grid-column:1/-1;min-height:92px;max-height:320px;resize:vertical;field-sizing:content;line-height:1.5}
+#add .wide{grid-column:1/-1}#add label{grid-column:1/-1;font-weight:400;color:var(--soft)}#add b{color:var(--ink)}
+#rows>li{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:6px;align-items:start;padding:4px 0}
+.row time,.row b,.row i{padding-top:10px}.row time{color:var(--soft);font-variant-numeric:tabular-nums;font-size:15px}
+.row b{display:block;overflow-wrap:anywhere;line-height:1.4;padding-bottom:4px}.row i{display:block;padding:0 0 6px;font-style:normal;font-size:14px;line-height:1.4;color:var(--soft);overflow-wrap:anywhere}
+.row button{color:var(--key);font-size:15px;padding:0 6px}.wait{opacity:.55}
+.links{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--t1);color:var(--key);font-weight:600;font-size:15px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.links a::after{content:"↗";margin-left:6px}
+.edit{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0 16px}.edit .full{grid-column:1/-1}
+.edit div{grid-column:1/-1;display:flex;gap:6px}.edit .go{flex:1}.edit .del{color:var(--red)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:4px 6px 4px 16px;border-radius:10px;display:flex;align-items:center;gap:8px;min-height:52px}
+#toast button{text-decoration:underline;flex:none}
+</style>
+<section id="day" aria-labelledby="dayname">
+<h3><span id="dayname"></span><span id="total"></span></h3>
+<form id="add" autocomplete="off">
+<label for="lines"><b>한 줄에 한 편씩</b> 적어 주세요. 시간은 앞에 붙이면 돼요.</label>
+<textarea id="lines" maxlength="3000" placeholder="14:00 영화 이름&#10;16:30 영화 이름&#10;영화 이름"></textarea>
+<input id="link" class="wide" inputmode="url" maxlength="600" placeholder="링크 (왓챠파티, 디스코드, 넷플릭스…)" aria-label="링크">
+<input id="by" maxlength="20" placeholder="닉네임" aria-label="적는 사람">
+<button id="save" class="go" disabled>적기</button>
+</form>
+<ul id="rows"></ul>
+</section>
+</div>
+</main>
+<div id="toast" role="status" hidden><span id="msg"></span><button id="undo">되돌리기</button></div>
+<script>
+{
+// 로그인 없는 버전의 연결 정보. 비어 있으면 Claude 저장소를 쓴다.
+// form: 구글 폼 주소(…/viewform 앞까지), entry: 'entry.숫자', sheet: 응답 시트 ID
+const LINK={form:'https://docs.google.com/forms/d/e/1FAIpQLSdxUYf6COTB_cgq6BzA1NwLpACamC5gDYKPQ4u7ONmPC02qzg',entry:'entry.1429079399',sheet:'1eKzei31LhV5yzBLMp6Vh8v4mNlehH0IJ9Z7n7GMlVbk'};
+
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const W='일월화수목금토';
+// 글 속에서 웹 주소만 골라낸다. https 주소만 링크로 만든다.
+const URLS=/(?:https?:\/\/|(?<![\w.\/@-])(?=(?:[\w-]+\.)*(?:discord\.gg|discord\.com|netflix\.com|watcha\.com|youtu\.be|youtube\.com|tving\.com|wavve\.com|coupangplay\.com|disneyplus\.com|laftel\.net)\/))[^\s<>"']+/gi;
+function urls(t){const o=[];for(let u of String(t).match(URLS)||[]){
+  u=u.replace(/[),.\]]+$/,'');u=/^https?:/i.test(u)?u.replace(/^http:/i,'https:'):'https://'+u;
+  try{const x=new URL(u);if(x.protocol==='https:'&&!x.username&&x.href.length<=500&&!o.includes(x.href))o.push(x.href)}catch{}}return o.slice(0,5)}
+const SITES=[['watcha.com','왓챠'],['discord.gg','디스코드'],['discord.com','디스코드'],['netflix.com','넷플릭스'],['youtube.com','유튜브'],['youtu.be','유튜브'],['tving.com','티빙'],['wavve.com','웨이브'],['coupangplay.com','쿠팡플레이'],['disneyplus.com','디즈니+'],['laftel.net','라프텔']];
+function site(u){const x=new URL(u),h=x.hostname.replace(/^www\./,''),f=SITES.find(([d])=>h===d||h.endsWith('.'+d));
+  return !f?h:f[1]==='왓챠'&&/part(y|ies)/i.test(x.hostname+x.pathname)?'왓챠파티':f[1]}
+function linkRow(f){if(!f.links.length)return null;const d=el('div','links');
+  f.links.forEach(u=>{const a=el('a','',site(u));a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',`${f.title} ${site(u)} 열기`);d.append(a)});return d}
+const clean=(id,v)=>{const s=(k,n)=>typeof v?.[k]==='string'?v[k].slice(0,n):'';
+  const f={id:String(id),title:s('title',120),date:s('date',10),time:s('time',5),by:s('by',20),memo:s('memo',120),links:urls(Array.isArray(v?.links)?v.links.join(' '):''),at:+v?.at||0};
+  return f.title&&/^\d{4}-\d\d-\d\d$/.test(f.date)?f:null};
+const body=({title,date,time,by,memo,links,at})=>({title,date,time,by,memo,links,at});
+
+/* ---------- 저장소 ---------- */
+function claudeStore(db){
+  const doc=id=>db.doc('films/'+id);
+  return{watch(ok,bad){db.collection('films').onSnapshot(q=>ok(q.docs.map(d=>clean(d.id,d.data())).filter(Boolean)),bad)},
+    put:fs=>Promise.all(fs.map(f=>doc(f.id).set(body(f)))),
+    del:ids=>Promise.all(ids.map(i=>doc(i).delete()))};
+}
+// 폼에는 변경 내용을 한 줄씩 쌓고, 시트를 순서대로 읽어 마지막 상태를 만든다.
+function sheetStore(){
+  let sent=[],log=[],ok=()=>{},bad=()=>{},seen=false;
+  const apply=()=>{const m=new Map();
+    const run=(p,w)=>{for(const e of p.e||[]){if(!e||typeof e.id!=='string')continue;
+      if(e.x)m.delete(e.id);else{const f=clean(e.id,e);if(f)m.set(f.id,{...f,wait:w})}}};
+    log.forEach(p=>run(p,false));sent.forEach(p=>run(p,true));ok([...m.values()])};
+  const read=()=>new Promise((res,rej)=>{
+    const cb='gv'+uid(),s=document.createElement('script'),t=setTimeout(()=>end(rej,new Error('timeout')),12000);
+    const end=(f,v)=>{clearTimeout(t);s.remove();window[cb]=()=>{};f(v)};
+    window[cb]=r=>r?.status==='error'?end(rej,new Error(r.errors?.[0]?.detailed_message||'sheet')):end(res,r?.table?.rows||[]);
+    s.onerror=()=>end(rej,new Error('load'));
+    s.src=`https://docs.google.com/spreadsheets/d/${LINK.sheet}/gviz/tq?headers=0&tqx=responseHandler:${cb}&_=${Date.now()}`;
+    document.head.append(s)});
+  const pull=async()=>{try{
+      const rows=await read();seen=true;
+      log=rows.map(r=>{for(const c of r?.c||[])if(typeof c?.v==='string'&&c.v[0]==='{')try{const p=JSON.parse(c.v);if(Array.isArray(p.e))return p}catch{}return null}).filter(Boolean);
+      const got=new Set(log.map(p=>p.k));sent=sent.filter(p=>!got.has(p.k));apply();
+      const late=sent.filter(p=>!p.told&&Date.now()-p.t>40000);
+      if(late.length){late.forEach(p=>p.told=1);toast('아직 저장이 확인되지 않았어요. 새로고침해서 확인해 주세요.')}
+    }catch(e){console.error(e);if(!seen)bad(e)}};
+  const send=async e=>{const p={k:uid(),e};
+    await fetch(LINK.form+'/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({[LINK.entry]:JSON.stringify(p)})});
+    sent.push({...p,t:Date.now()});apply();[1500,4000,9000,20000,42000].forEach(t=>setTimeout(pull,t))};
+  return{watch(a,b){ok=a;bad=b;pull();setInterval(()=>{if(!document.hidden)pull()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})},
+    put:fs=>send(fs.map(f=>({id:f.id,...body(f)}))),del:ids=>send(ids.map(id=>({id,x:1})))};
+}
+
+/* ---------- 화면 ---------- */
+const T=new Date();
+let sel=key(T),y=T.getFullYear(),m=T.getMonth(),view='cal',films=[],store=null,edit=null,ready=false,timer,back=null;
+const on=d=>films.filter(f=>f.date===d).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||a.at-b.at);
+function note(t){$('note').textContent=t||'';$('note').hidden=!t}
+function toast(t,fn){$('msg').textContent=t;back=fn||null;$('undo').hidden=!fn;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
+async function run(job,say,fn){try{await job();if(say)toast(say,fn);return true}catch(e){console.error(e);toast('저장하지 못했어요. 잠시 뒤 다시 해 주세요.');return false}}
+
+// "14:00 제목", "오후 2시 30분 제목" 처럼 앞에 붙은 시간을 떼어 낸다.
+function line(s){
+  s=s.trim().replace(/^(?:[-•*·]|\d{1,2}[.)])\s+/,'');
+  const r=s.match(/^(오전|오후)?\s*(\d{1,2})(?::(\d{2})|시(?:\s*(\d{1,2})분|\s*(반))?)\s+(.+)$/);
+  if(r){let h=+r[2];const mi=r[5]?30:+(r[3]||r[4]||0);
+    if(r[1]==='오후'&&h<12)h+=12;if(r[1]==='오전'&&h===12)h=0;
+    if(h<=24&&mi<60)return{time:p2(h%24)+':'+p2(mi),title:r[6].slice(0,120)}}
+  return{time:'',title:s.slice(0,120)};
+}
+// 줄 안의 주소는 그 영화에, 주소만 있는 줄은 바로 위 영화에 붙인다. 링크 칸은 모든 영화에 붙는다.
+function lines(){const out=[],all=urls($('link').value);let lead=[];
+  for(const s of $('lines').value.split('\n')){const us=urls(s),f=line(us.length?s.replace(URLS,' '):s);
+    if(f.title){out.push({...f,links:[...lead,...us]});lead=[]}else if(us.length)out.length?out.at(-1).links.push(...us):lead.push(...us)}
+  out.forEach(f=>f.links=[...new Set([...f.links,...all])].slice(0,5));return out}
+function count(){const n=lines().length;$('save').textContent=n>1?`${n}편 적기`:'적기';$('save').disabled=!ready||!n}
+
+function calendar(){
+  $('month').textContent=`${y}년 ${m+1}월`;
+  const first=new Date(y,m,1).getDay(),n=Math.ceil((first+new Date(y,m+1,0).getDate())/7)*7,today=key(new Date()),foc=document.activeElement?.dataset?.d;
+  $('grid').replaceChildren(...Array.from({length:n},(_,i)=>{
+    const d=new Date(y,m,1-first+i),k=key(d),fs=on(k),b=el('button'),c=fs.length;
+    b.type='button';b.dataset.d=k;
+    b.className=[d.getMonth()!==m&&'out',k===today&&'today',!d.getDay()&&'sun'].filter(Boolean).join(' ');
+    b.setAttribute('aria-pressed',k===sel);
+    b.setAttribute('aria-label',`${d.getMonth()+1}월 ${d.getDate()}일 ${c?c+'편, '+fs.map(f=>f.title).join(', '):'영화 없음'}`);
+    b.append(el('span','n',d.getDate()));
+    if(c){const show=c>5?4:c;
+      b.append(el('span','cnt '+(c>5?'c':c>2?'b':'a'),c+'편'),...fs.slice(0,show).map(f=>el('span','film',(f.time?f.time+' ':'')+f.title)));
+      if(c>show)b.append(el('span','more',`외 ${c-show}편`))}
+    return b}));
+  if(foc)$('grid').querySelector(`[data-d="${foc}"]`)?.focus({preventScroll:true});
+  const pre=`${y}-${p2(m+1)}`,days=[...new Set(films.filter(f=>f.date.startsWith(pre)).map(f=>f.date))].sort();
+  $('agenda').replaceChildren(...(days.length?days.map(k=>{
+    const d=parse(k),b=el('button','',`${d.getDate()}일 ${W[d.getDay()]}`),r=el('ul'),x=el('section'),fs=on(k);b.type='button';b.dataset.d=k;
+    b.append(el('small','',fs.length+'편'));
+    fs.forEach(f=>{const s=el('li'),a=linkRow(f);if(f.time)s.append(el('time','',f.time));s.append(f.title);if(a)s.append(a);r.append(s)});
+    x.append(b,r);return x}):[el('p','none','이번 달에는 아직 적힌 영화가 없어요.')]));
+  $('cal').hidden=view!=='cal';$('agenda').hidden=view==='cal';$('wrap').classList.toggle('listing',view!=='cal');
+  $('vcal').setAttribute('aria-pressed',view==='cal');$('vlist').setAttribute('aria-pressed',view!=='cal');
+}
+function day(){
+  const d=parse(sel),fs=on(sel);
+  $('dayname').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${W[d.getDay()]}요일`;
+  $('total').textContent=fs.length?fs.length+'편':'';
+  if(edit&&$('rows').querySelector('.edit'))return; // 고치는 중에는 입력칸을 건드리지 않는다
+  $('rows').replaceChildren(...fs.map(f=>{
+    const li=el('li');if(edit?.id===f.id){li.append(editor(f));return li}
+    const b=el('div','row'+(f.wait?' wait':'')),t=el('div'),x=el('button','',f.wait?'저장 중':'수정'),a=linkRow(f);x.type='button';
+    t.append(el('b','',f.title));const sub=[f.by,f.memo].filter(Boolean).join(' · ');if(sub)t.append(el('i','',sub));if(a)t.append(a);
+    x.setAttribute('aria-label',`${f.title} 수정`);
+    x.onclick=()=>{edit={id:f.id};$('rows').replaceChildren();day();$('e-title').focus()};
+    b.append(el('time','',f.time||'–'),t,x);
+    li.append(b);return li}));
+}
+const E=['title','links','date','time','by','memo'];
+function editor(f){
+  const w=el('form','edit'),v=edit.v||f;w.autocomplete='off';
+  const add=(k,name,type,max,cls)=>{const l=el('label',cls,name),i=el('input');i.id='e-'+k;i.type=type;i.value=Array.isArray(v[k])?v[k].join(' '):v[k]||'';if(max)i.maxLength=max;if(k==='title'||k==='date')i.required=true;l.append(i);w.append(l)};
+  add('title','영화 이름','text',120,'full');add('links','링크 (여러 개면 한 칸 띄어서)','text',2600,'full');add('date','날짜','date');add('time','시간','time');add('by','적은 사람','text',20);add('memo','메모','text',120);
+  const r=el('div'),s=el('button','go','저장'),c=el('button','','취소'),x=el('button','del','삭제');c.type=x.type='button';r.append(s,c,x);w.append(r);
+  const close=()=>{edit=null;$('rows').replaceChildren();draw()};
+  c.onclick=close;
+  w.onsubmit=async e=>{e.preventDefault();const n={...f,...Object.fromEntries(E.map(k=>[k,$('e-'+k).value.trim()]))};n.links=urls(n.links);if(!n.title||!n.date)return;
+    s.disabled=true;if(await run(()=>store.put([n]),'수정했어요.',()=>run(()=>store.put([f]))))close();else s.disabled=false};
+  x.onclick=async()=>{x.disabled=true;if(await run(()=>store.del([f.id]),'삭제했어요.',()=>run(()=>store.put([f]))))close();else x.disabled=false};
+  return w;
+}
+const draw=()=>{calendar();day()};
+function pick(k){if(k!==sel){edit=null;$('rows').replaceChildren()}sel=k;const d=parse(k);y=d.getFullYear();m=d.getMonth();draw()}
+function move(n){const d=new Date(y,m+n,1);y=d.getFullYear();m=d.getMonth();calendar()}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.d)};
+$('agenda').onclick=e=>{const b=e.target.closest('button');if(b){if(innerWidth<960)view='cal';pick(b.dataset.d)}};
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('now').onclick=()=>pick(key(new Date()));
+$('vcal').onclick=()=>{view='cal';calendar()};$('vlist').onclick=()=>{view='list';calendar()};
+$('undo').onclick=()=>{$('toast').hidden=true;back?.()};
+$('lines').oninput=count;
+$('lines').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!e.isComposing){e.preventDefault();$('add').requestSubmit()}};
+$('add').onsubmit=async e=>{
+  e.preventDefault();if($('save').disabled)return;
+  const by=$('by').value.trim(),at=Date.now(),date=sel,fs=lines().map((f,i)=>({id:uid()+i,...f,date,by,memo:'',at:at+i}));
+  $('save').disabled=true;try{localStorage.setItem('film-by',by)}catch{}
+  if(await run(()=>store.put(fs),`${fs.length}편을 적었어요.`,()=>run(()=>store.del(fs.map(f=>f.id)))))$('lines').value=$('link').value='';
+  count();
+};
+async function start(s={}){
+  try{$('by').value=localStorage.getItem('film-by')||''}catch{}
+  if(s.sel){({sel,y,m,view,edit}=s);$('lines').value=s.text||'';$('link').value=s.link||'';$('by').value=s.by||''}
+  draw();count();
+  const slow=setTimeout(()=>note('일정을 불러오는 데 시간이 걸리고 있어요. 계속 안 되면 새로고침해 주세요.'),10000);
+  if(LINK.form&&!LINK.sheet){clearTimeout(slow);note('저장할 곳을 연결하고 있어요. 조금 뒤부터 적을 수 있어요.');return}
+  if(LINK.sheet)store=sheetStore();
+  else{let db=null;try{db=await window.claude?.use?.('db')}catch(e){console.error(e)}
+    if(!db){clearTimeout(slow);note('지금은 일정을 불러올 수 없어요. Claude에 로그인한 상태로 열어 주세요.');return}
+    store=claudeStore(db)}
+  store.watch(a=>{clearTimeout(slow);note('');films=a;if(!ready){ready=true;count()}draw()},
+    e=>{clearTimeout(slow);console.error(e);note('일정을 불러오지 못했어요. 새로고침해 주세요.')});
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({sel,y,m,view,text:$('lines').value,link:$('link').value,by:$('by').value,edit:edit&&$('e-title')?{id:edit.id,v:Object.fromEntries(E.map(k=>[k,$('e-'+k).value]))}:null}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
