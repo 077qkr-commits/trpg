@@ -37,11 +37,11 @@ svg{display:block}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* 영화표 */
 .sit{height:42px;margin:6px 0 0 14px}
-#ticket{position:relative;background:var(--y);color:var(--bg);border-radius:14px;padding:16px 22px 18px}
-#ticket .top{display:flex;justify-content:space-between;align-items:flex-start;font-size:17px;line-height:28px}
-#ticket .d{font:500 46px/40px "Birthstone Bounce",cursive;white-space:nowrap}
-#ticket h2{font-size:clamp(27px,8.4vw,34px);line-height:1.3;margin-top:4px}
-#ticket p{font-size:17px;line-height:26px;margin-top:4px}
+.ticket{position:relative;background:var(--y);color:var(--bg);border-radius:14px;padding:16px 22px 18px}
+.ticket .top{display:flex;justify-content:space-between;align-items:flex-start;font-size:17px;line-height:28px}
+.ticket .d{font:500 46px/40px "Birthstone Bounce",cursive;white-space:nowrap}
+.ticket h2{font-size:clamp(27px,8.4vw,34px);line-height:1.3;margin-top:4px}
+.ticket p{font-size:17px;line-height:26px;margin-top:4px}
 .cut{position:relative;border-top:3px dotted var(--bg);margin:18px -2px 18px}
 .cut::before,.cut::after{content:"";position:absolute;top:-15px;width:26px;height:26px;border-radius:50%;background:var(--bg)}.cut::before{left:-33px}.cut::after{right:-33px}
 .go{display:flex;gap:8px;flex-wrap:wrap}.go .a,.go button{flex:1 1 130px;min-height:50px;border-radius:25px;font-size:18px}
@@ -59,7 +59,7 @@ svg{display:block}
 .dayhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.dayhead h2{font-size:20px}
 .film{border-top:3px dotted var(--line);margin-top:12px;padding-top:12px}
 .film .r{display:flex;gap:10px;align-items:flex-start}.film h3{font-size:18px;line-height:26px}.film .g{flex:1}
-.sub{font-size:15px;line-height:22px;color:var(--soft);overflow-wrap:anywhere}
+.sub{font-size:15px;line-height:22px;color:var(--soft);overflow-wrap:anywhere;word-break:keep-all}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips .a{padding:0 14px;font-size:15px}
 .none{color:var(--soft);padding:6px 0}
 /* 보고 싶은 영화 */
@@ -82,6 +82,21 @@ svg{display:block}
 .rev p{line-height:24px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .full{width:100%;margin-top:12px;border-radius:10px}
 .todo{display:flex;align-items:center;gap:10px;border-top:3px dotted var(--line);padding-top:10px;margin-top:10px}.todo .g{flex:1}
+.months{display:flex;gap:8px;overflow-x:auto;margin:4px -20px 0;padding:4px 20px;scrollbar-width:none}.months button{flex:none;background:var(--card);color:var(--ink)}.months small{color:var(--soft);font-size:14px}
+[aria-pressed=true].tog,.months [aria-pressed=true],.seg [aria-pressed=true]{background:var(--y);color:var(--bg)}.months [aria-pressed=true] small{color:var(--bg)}
+.sum{width:100%;margin-top:10px;border-radius:14px;padding:10px 16px;min-height:58px;justify-content:space-between;background:var(--y);color:var(--bg);text-align:left;white-space:normal}
+.opts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.seg{display:flex;background:var(--card);border-radius:22px}.seg button{background:none;color:var(--ink);font-size:15px;padding:0 14px}
+.mini{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:10px 16px;min-height:60px;border-radius:14px;background:var(--card);color:var(--ink);text-align:left;white-space:normal}.mini .g{flex:1}.mini b{font-size:17px;line-height:24px;display:block}
+.pts{display:grid;grid-template-columns:auto 2.1em;gap:2px 6px;align-items:center;font-size:15px;line-height:20px;color:var(--y);flex:none}.pts svg{width:23px;height:20px}
+.mini.hit{box-shadow:inset 0 0 0 1.5px var(--y)}
+/* 결산 */
+.recap .ticket .big{font-size:clamp(60px,19vw,76px);line-height:1;margin-top:2px}.recap .ticket .kv{font-size:15px;line-height:22px}
+.kv{color:var(--soft)}.ticket .kv{color:#4d431f}.recap h3{font-size:21px;line-height:30px}.recap .card{margin-top:12px}
+.hugrow{display:flex;align-items:center;gap:18px}.hugrow b{font-size:32px;line-height:40px;color:var(--y);display:block}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bars button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:8px;width:100%;min-height:36px}.bars button:focus-visible{outline:3px solid var(--ink)}
+.bars i{display:block;height:16px;border-radius:8px;background:var(--y);min-width:16px}.bars i.z{background:var(--line);min-width:6px;width:6px!important;height:6px}.bars span:last-child{text-align:right;color:var(--soft)}
+.line{display:flex;gap:10px;align-items:baseline;border-top:3px dotted var(--line);padding:9px 0}.line>span:first-child{color:var(--soft);font-size:15px;flex:none;width:3.2em}.line .g{flex:1;overflow-wrap:anywhere}.line>span:last-child{color:var(--y);font-size:15px;flex:none}
 /* 적는 화면 */
 .back{display:flex;align-items:center;gap:4px;min-height:48px;margin-left:-12px;font-size:17px}.back button{background:none;width:44px;padding:0}
 label{display:block;margin-top:16px}label small{font-size:14px;color:var(--soft)}
@@ -107,6 +122,7 @@ textarea{field-sizing:content;min-height:76px;max-height:50vh;resize:vertical}#s
 <section id="v-schedule"></section>
 <section id="v-wish" hidden></section>
 <section id="v-reviews" hidden></section>
+<section id="v-recap" class="narrow" hidden></section>
 <section id="v-form" class="narrow" hidden></section>
 </main>
 <nav aria-label="화면"><a href="#schedule">달력</a><a href="#wish">보고 싶은 영화</a><a href="#reviews">한줄평</a></nav>
@@ -187,7 +203,7 @@ const store=(()=>{
 /* ---------- 상태 ---------- */
 const mem={get(k){try{return localStorage.getItem('md-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('md-'+k,v)}catch{}}};
 const T=new Date();
-let me=['j','h'].includes(mem.get('me'))?mem.get('me'):null,all=[],films=[],wishes=[],revs={},ready=false,last='',sel=null,y=T.getFullYear(),m=T.getMonth(),form=null,open={},peek={},pickId=null,limit=20,timer,back=null;
+let me=['j','h'].includes(mem.get('me'))?mem.get('me'):null,all=[],films=[],wishes=[],revs={},ready=false,last='',sel=null,y=T.getFullYear(),m=T.getMonth(),form=null,open={},peek={},pickId=null,limit=20,rm=null,mini=mem.get('mini')==='1',best=mem.get('best')==='1',rc=null,timer,back=null;
 const rev=(f,w)=>revs[f.id]?.[w];
 const on=d=>films.filter(f=>f.date===d).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||a.at-b.at);
 const past=f=>at(f)<=new Date()||(!f.time&&f.date<=key(new Date()));
@@ -209,9 +225,9 @@ const SIT=`<svg class="sit" width="120" height="42" viewBox="0 0 120 42" role="i
 function ticket(){
   const now=new Date(),td=key(now),live=f=>f.time&&now>=at(f)&&now-at(f)<3*36e5;
   const nx=films.filter(f=>live(f)||at(f)>now).sort((a,b)=>at(a)-at(b)||a.at-b.at)[0];
-  if(!nx)return h('div',{id:'ticket'},h('div.top',null,h('span',null,'곧 상영')),h('h2.t',null,'다음엔 뭐 볼까?'),h('p',null,'달력에 영화를 적으면 여기에 표가 나와요.'),h('div.cut'),h('div.go',null,h('button.dark',{onclick:()=>edit({mode:'film',date:td})},'영화 정하기')));
+  if(!nx)return h('div.ticket',null,h('div.top',null,h('span',null,'곧 상영')),h('h2.t',null,'다음엔 뭐 볼까?'),h('p',null,'달력에 영화를 적으면 여기에 표가 나와요.'),h('div.cut'),h('div.go',null,h('button.dark',{onclick:()=>edit({mode:'film',date:td})},'영화 정하기')));
   const n=Math.round((parse(nx.date)-parse(td))/864e5),more=on(nx.date).filter(f=>f.id!==nx.id&&(at(f)>now||live(f))).length;
-  return h('div',{id:'ticket'},h('div.top',null,h('span',null,live(nx)?'지금 상영 중':n===0?'오늘 상영':'곧 상영'),h('span.d',{'aria-label':n?`${n}일 남음`:'오늘'},n?`D-${n}`:'D-day')),
+  return h('div.ticket',null,h('div.top',null,h('span',null,live(nx)?'지금 상영 중':n===0?'오늘 상영':'곧 상영'),h('span.d',{'aria-label':n?`${n}일 남음`:'오늘'},n?`D-${n}`:'D-day')),
     h('h2.t',null,nx.title),h('p',null,when(nx)+(more?` (이날 ${more}편 더)`:'')),h('div.cut'),
     h('div.go',null,nx.links.length?ext(nx.links[0],'dark',`${nx.title} 같이 보기`,play(),'같이 보기'):h('button.dark',{onclick:()=>edit({mode:'film',item:nx})},'볼 링크 붙이기')));
 }
@@ -250,7 +266,7 @@ function wish(){
 const X=s=>26+s*52;
 function scale(a,b,o={}){ // a: 진수 점수, b: 히로시 점수 (없으면 null)
   const same=a!=null&&a===b,yy=same?54:48,g=(x,k,sx,s)=>`<g transform="translate(${x} ${yy-3}) scale(${sx} ${Math.abs(sx)})">${s}</g>`;let f='';
-  if(same)f=g(X(a),0,.43,HUG);else{const l=a!=null&&b!=null&&a<b?-1:1,n=a!=null&&b!=null&&Math.abs(a-b)===.5?3:0;if(a!=null)f+=g(X(a)+l*n,0,l*(o.k||.56),RAT);if(b!=null)f+=g(X(b)-l*n,0,l*(o.k?o.k*.85:.46),SNAKE)}
+  if(same)f=g(X(a),0,.43,HUG);else{const l=a!=null&&b!=null&&a<b?-1:1,n=a!=null&&b!=null?Math.max(0,(32-Math.abs(a-b)*52)/2):0;if(a!=null)f+=g(X(a)+l*n,0,l*(o.k||.56),RAT);if(b!=null)f+=g(X(b)-l*n,0,l*(o.k?o.k*.85:.46),SNAKE)}
   return art(`<svg viewBox="0 0 314 ${yy+28}" role="img" aria-label="${[a!=null?`마진수 ${a}점`:'',b!=null?`스즈키 히로시 ${b}점`:''].filter(Boolean).join(', ')}"><path d="M26 ${yy}H286" stroke="#5a5138" stroke-width="5" stroke-linecap="round"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${X(i)}" cy="${yy}" r="5.500" fill="#5a5138"/>${i<5?`<circle cx="${X(i+.5)}" cy="${yy}" r="2.800" fill="#8d8058"/>`:''}<text x="${X(i)}" y="${yy+25}" font-size="15" text-anchor="middle" fill="#cbbf9c">${i}</text>`).join('')}${f}</svg>`,'scale')}
 function review(f){
   const r={j:rev(f,'j'),h:rev(f,'h')},ot=me&&other(me),hide=me&&!r[me]&&r[ot]&&!peek[f.id],two=r.j&&r.h,g=two?Math.abs(r.j.star-r.h.star):null;
@@ -262,16 +278,58 @@ function review(f){
     hide?[h('div.dot',{style:'margin-top:12px'}),h('div.rev',null,face(ot),h('div.g',null,h('p',null,`${SHORT[ot]}가 별점을 남겼어요.`),h('p.sub',null,'내 별점을 주면 같이 열려요.'))),h('div.go',{style:'margin-top:12px'},h('button',{onclick:()=>{peek[f.id]=1;draw()}},'먼저 볼래'),h('button.main',{onclick:()=>rate(f)},'별점 주기'))]
     :[scale(r.j?.star??null,r.h?.star??null),h('div.dot'),row('j'),row('h'),
       long?h('button.full',{'aria-expanded':String(!!op),onclick:()=>{open[f.id]=!op;draw()}},op?'접기':'전체 보기'):null,
-      me?h('button.full'+(r[me]?'':'.main'),{onclick:()=>rate(f)},r[me]?'내 한줄평 고치기':'별점 주기'):null]);
+      me?h('button.full'+(r[me]?'':'.main'),{onclick:()=>rate(f)},r[me]?'내 한줄평 고치기':'별점 주기'):null],
+    mini?h('button.full.bare',{style:'background:none;margin-top:4px',onclick:()=>{delete open['m'+f.id];draw()}},'한 줄로 줄이기'):null);
 }
+const mk=f=>f.date.slice(0,7),mText=k=>{const[a,b]=k.split('-').map(Number);return(a!==T.getFullYear()?`${a}년 `:'')+b+'월'};
+// 내가 아직 별점을 안 준 영화는 상대 별점을 가린다. 결산에서도 똑같이 뺀다.
+const secret=f=>me&&!rev(f,me)&&rev(f,other(me))&&!peek[f.id];
+const pts=f=>secret(f)?{}:{j:rev(f,'j')?.star,h:rev(f,'h')?.star};
+const mean=a=>a.reduce((p,c)=>p+c,0)/a.length,one=n=>String(Math.round(n*10)/10);
+const avgOf=f=>{const p=Object.values(pts(f)).filter(x=>x!=null);return p.length?mean(p):null};
+const byNew=(a,b)=>at(b)-at(a)||b.at-a.at,byStar=(a,b)=>(avgOf(b)??-1)-(avgOf(a)??-1)||byNew(a,b);
+function miniRow(f){const p=pts(f),hid=secret(f),hit=p.j!=null&&p.j===p.h;
+  return h('button.mini'+(hit?'.hit':''),{onclick:()=>{open['m'+f.id]=1;draw()},'aria-label':f.title+' 펼치기'},h('span.g',null,h('b.t',null,f.title),h('span.sub',null,dayText(f.date)+(hit?' · 통했다!':''))),
+    h('span.pts',null,face('j'),h('span',null,p.j??(hid&&rev(f,'j')?'?':'–')),face('h'),h('span',null,p.h??(hid&&rev(f,'h')?'?':'–'))))}
 function reviews(){
-  const p=films.filter(past).sort((a,b)=>at(b)-at(a)||b.at-a.at),done=p.filter(f=>revs[f.id]),todo=p.filter(f=>!revs[f.id]),two=done.filter(f=>rev(f,'j')&&rev(f,'h')),same=two.filter(f=>rev(f,'j').star===rev(f,'h').star).length;
-  const nx=p.find(f=>!me||!rev(f,me));
+  const p=films.filter(past).sort(byNew),ms=[...new Set(p.map(mk))];if(!ms.includes(rm))rm=ms[0]||null;
+  const inM=p.filter(f=>mk(f)===rm),done=inM.filter(f=>revs[f.id]),todo=inM.filter(f=>!revs[f.id]),nx=p.find(f=>!me||!rev(f,me));if(best)done.sort(byStar);
+  const same=done.filter(f=>{const q=pts(f);return q.j!=null&&q.j===q.h}).length;
+  const keep=$('v-reviews').querySelector('.months')?.scrollLeft||0;
+  const seg=(l,on,...x)=>h('div.seg',{role:'group','aria-label':l},x.map(([t,v,fn])=>h('button',{'aria-pressed':String(on===v),onclick:fn},t)));
   fill('v-reviews',head('you & me',nx?h('button.main',{onclick:()=>rate(nx)},'별점 주기'):null),
-    two.length?h('p.sub',{style:'margin-bottom:2px'},`둘 다 별점을 준 영화 ${two.length}편 중 ${same}편이 통했어요.`):null,
-    todo.length?h('div.card',null,h('h2.t',{style:'font-size:18px'},'별점을 기다리는 영화'),todo.slice(0,10).map(f=>h('div.todo',null,h('div.g',null,h('h3.t',null,f.title),h('p.sub',null,dayText(f.date))),h('button',{onclick:()=>rate(f),'aria-label':f.title+' 별점 주기'},'별점 주기')))):null,
-    h('div.grid2',null,done.slice(0,limit).map(review)),done.length>limit?h('button.full',{onclick:()=>{limit+=20;draw()}},'더 보기'):null,
+    ms.length?h('div.months',{role:'group','aria-label':'달 고르기'},ms.map(k=>h('button',{'aria-pressed':String(k===rm),onclick:()=>{rm=k;limit=20;draw()}},mText(k),h('small',null,p.filter(f=>mk(f)===k).length+'편')))):null,
+    rm?h('button.sum',{onclick:()=>{const[a,b]=rm.split('-').map(Number);rc={type:'m',y:a,m:b-1};go('recap')}},h('span',null,`${mText(rm)}에 ${inM.length}편 봤어요${same?`. ${same}편 통했고요!`:'.'}`),h('span',{style:'white-space:nowrap'},'결산 보기')):null,
+    done.length>1?h('div.opts',null,seg('보기',mini,['크게',false,()=>{mini=false;mem.set('mini','0');draw()}],['간단히',true,()=>{mini=true;open={};mem.set('mini','1');draw()}]),seg('순서',best,['최근 본 순',false,()=>{best=false;mem.set('best','0');draw()}],['별점 높은 순',true,()=>{best=true;mem.set('best','1');draw()}])):null,
+    todo.length?h('div.card',null,h('h2.t',{style:'font-size:18px'},`별점을 기다리는 영화 ${todo.length}편`),todo.slice(0,open.todo?999:3).map(f=>h('div.todo',null,h('div.g',null,h('h3.t',null,f.title),h('p.sub',null,dayText(f.date))),h('button',{onclick:()=>rate(f),'aria-label':f.title+' 별점 주기'},'별점 주기'))),todo.length>3&&!open.todo?h('button.full',{onclick:()=>{open.todo=1;draw()}},`${todo.length-3}편 더 보기`):null):null,
+    h('div.grid2',null,done.slice(0,limit).map(f=>mini&&!open['m'+f.id]?miniRow(f):review(f))),done.length>limit?h('button.full',{onclick:()=>{limit+=20;draw()}},'더 보기'):null,
     p.length?null:h('p.none',null,'같이 본 영화가 여기에 모여요. 달력에 적은 영화는 시간이 지나면 나와요. 전에 본 영화는 달력에서 지난 날짜에 적으면 돼요.'));
+  const b=$('v-reviews').querySelector('.months');if(b)b.scrollLeft=keep;
+}
+
+/* ---------- 결산 ---------- */
+function recap(){
+  if(!rc)rc={type:'m',y:T.getFullYear(),m:T.getMonth()};
+  const yr=rc.type==='y',pre=yr?rc.y+'-':`${rc.y}-${p2(rc.m+1)}`,name=yr?`${rc.y}년`:`${rc.m+1}월`,now=new Date();
+  const L=films.filter(f=>past(f)&&f.date.startsWith(pre)).sort((a,b)=>at(a)-at(b)||a.at-b.at),two=L.filter(f=>{const q=pts(f);return q.j!=null&&q.h!=null}),same=two.filter(f=>pts(f).j===pts(f).h),hid=L.filter(secret).length;
+  const rk=(two.length?two:L.filter(f=>avgOf(f)!=null)).slice().sort(byStar),top1=rk[0],low=rk.length>2&&avgOf(rk.at(-1))<avgOf(top1)?rk.at(-1):null;
+  const gap=f=>Math.abs(pts(f).j-pts(f).h),far=two.slice().sort((a,b)=>gap(b)-gap(a))[0],split=far&&gap(far)>=1?far:null;
+  const aj=two.length?mean(two.map(f=>pts(f).j)):null,ah=two.length?mean(two.map(f=>pts(f).h)):null,df=aj!=null?Math.round((aj-ah)*10)/10:0;
+  const mv=n=>()=>{if(yr)rc.y+=n;else{const d=new Date(rc.y,rc.m+n,1);rc.y=d.getFullYear();rc.m=d.getMonth()}draw()};
+  const end=yr?rc.y>=now.getFullYear():rc.y*12+rc.m>=now.getFullYear()*12+now.getMonth();
+  const seg=(t,v)=>h('button',{'aria-pressed':String(rc.type===v),onclick:()=>{rc.type=v;draw()}},t),day=f=>{const d=parse(f.date);return yr?`${d.getMonth()+1}/${d.getDate()}`:d.getDate()+'일'};
+  const box=(t,f,x)=>h('div.card',null,h('p.kv',null,t),h('h3.t',null,f.title),h('p.sub',null,x));
+  const cnt=yr?Array.from({length:12},(_,i)=>L.filter(f=>+f.date.slice(5,7)===i+1).length):[],mx=Math.max(1,...cnt);
+  fill('v-recap',h('div.back',null,h('button',{'aria-label':'한줄평으로 돌아가기',onclick:()=>leave('reviews')},icon('back')),h('span',{style:'margin-right:auto'},'결산'),h('div.seg',{role:'group','aria-label':'기간'},seg('달','m'),seg('해','y'))),
+    h('div.bar',{style:'margin-top:6px'},h('h2.t',{style:'font-size:28px'},(yr||rc.y===now.getFullYear()?'':rc.y+'년 ')+name+' 결산'),h('button',{'aria-label':yr?'지난해':'지난달',onclick:mv(-1)},icon('back')),h('button',{'aria-label':yr?'다음 해':'다음 달',onclick:mv(1),disabled:end},icon('next'))),
+    !L.length?h('p.none',null,`${name}에는 아직 본 영화가 없어요.`):h('div.recap',null,
+      h('div.ticket',{style:'margin-top:10px'},h('p.kv',null,'같이 본 영화'),h('div.big.t',null,L.length+'편'),h('p.kv',null,`영화 본 날 ${new Set(L.map(f=>f.date)).size}일`),top1?[h('div.cut'),h('p.kv',null,'최고의 영화'),h('h2.t',{style:'font-size:27px;margin:0'},top1.title),h('p',null,`${two.length?'평균 ':''}${one(avgOf(top1))}점, ${mood(avgOf(top1))}`)]:[]),
+      two.length?h('div.card.hugrow',null,art(`<svg width="104" height="112" viewBox="-46 -106 100 108" aria-hidden="true" style="flex:none">${HUG}</svg>`),h('div',null,h('p.kv',null,'별점이 통한 영화'),h('b.t',null,same.length+'편'),h('p.sub',null,`둘 다 별점을 준 ${two.length}편 중 ${Math.round(same.length/two.length*100)}%`))):null,
+      two.length?h('div.card',null,h('p.kv',null,'누가 더 짤까'),h('h3.t',null,!df?'둘이 똑같아요':`${df<0?'진수':'히로시'}가 평균 ${one(Math.abs(df))}점 더 짜요`),scale(aj,ah),h('p.sub',null,`마진수 ${one(aj)}점, 스즈키 히로시 ${one(ah)}점`)):null,
+      split||low?h('div'+(split&&low?'.duo':''),null,split?box('가장 갈린 영화',split,`진수 ${pts(split).j}점, 히로시 ${pts(split).h}점`):null,low?box('최악의 영화',low,`${two.length?'평균 ':''}${one(avgOf(low))}점`):null):null,
+      yr?h('div.card',null,h('p.kv',{style:'margin-bottom:6px'},'달마다 본 영화'),h('div.bars',null,cnt.map((c,i)=>h('button',{'aria-label':`${i+1}월 ${c}편, 결산 보기`,onclick:()=>{rc={type:'m',y:rc.y,m:i};draw();scrollTo(0,0)}},h('span',null,i+1+'월'),h('i'+(c?'':'.z'),{style:`width:${c/mx*100}%`}),h('span',null,c?c+'편':''))))):
+        h('div.card',null,h('p.kv',{style:'margin-bottom:8px'},name+'에 본 영화'),L.map(f=>{const v=avgOf(f);return h('div.line',null,h('span',null,day(f)),h('span.g',null,f.title),h('span',null,secret(f)?'?':v==null?'–':one(v)+'점'))})),
+      hid?h('p.none',null,`내가 별점을 안 준 ${hid}편은 상대 별점을 가리고 뺐어요.`):null));
 }
 
 /* ---------- 적는 화면 ---------- */
@@ -319,7 +377,7 @@ function writeRate(){
   w.onsubmit=async e=>{e.preventDefault();const b=w.querySelector('.save');if(b.disabled)return;b.disabled=true;
     const old=rev(f,form.who),n={id:`r-${f.id}-${form.who}`,kind:'rev',film:f.id,who:form.who,star:form.v,text:say.value.trim(),at:Date.now()},o=rev(f,other(form.who));
     const msg=o&&!old?(o.star===n.star?(n.star===0?'둘 다 0점이에요!':'통했다! 점수가 똑같아요.'):`${Math.abs(o.star-n.star)}점 차이예요.`):old?'고쳤어요.':'남겼어요.';
-    if(await put([n],msg,()=>old?put([old]):run(()=>store.del([n.id]))))leave('reviews');else b.disabled=false};
+    if(await put([n],msg,()=>old?put([old]):run(()=>store.del([n.id])))){rm=mk(f);open['m'+f.id]=1;leave('reviews')}else b.disabled=false};
   show();return w}
 const render=()=>{const w=form&&(form.type==='rate'?writeRate():writeEdit());if(!w){leave('schedule');return}$('v-form').replaceChildren(w)};
 
@@ -330,10 +388,10 @@ function chooser(){const p=$('pick'),set=w=>{me=w;mem.set('me',w);p.hidden=true;
 
 /* ---------- 움직이기 ---------- */
 let tab='';
-function draw(){if(tab==='schedule')schedule();else if(tab==='wish')wish();else if(tab==='reviews')reviews()}
-function route(){const n=location.hash.slice(1),t=n==='write'&&form?'form':n==='wish'||n==='reviews'?n:'schedule';if(n==='write'&&!form)history.replaceState(null,'','#schedule');if(t!=='form')form=null;
-  tab=t;for(const v of['schedule','wish','reviews','form'])$('v-'+v).hidden=v!==t;document.querySelector('nav').hidden=t==='form';
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+function draw(){if(tab==='recap')recap();else if(tab==='schedule')schedule();else if(tab==='wish')wish();else if(tab==='reviews')reviews()}
+function route(){const n=location.hash.slice(1),t=n==='write'&&form?'form':n==='wish'||n==='reviews'||n==='recap'?n:'schedule';if(n==='write'&&!form)history.replaceState(null,'','#schedule');if(t!=='form')form=null;
+  tab=t;for(const v of['schedule','wish','reviews','recap','form'])$('v-'+v).hidden=v!==t;document.querySelector('nav').hidden=t==='form';
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(t==='recap'?'reviews':t)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(t==='form')render();else draw();scrollTo(0,0)}
 addEventListener('hashchange',route);
 try{const c=JSON.parse(mem.get('data')||'[]');if(Array.isArray(c)&&c.length)take(c.map(f=>clean(f?.id,f)).filter(Boolean),true)}catch{}
