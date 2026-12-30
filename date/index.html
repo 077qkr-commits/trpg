@@ -240,7 +240,7 @@ function ticket(){
   const n=Math.round((parse(nx.date)-parse(td))/864e5),more=on(nx.date).filter(f=>f.id!==nx.id&&(at(f)>now||live(f))).length;
   return h('div.ticket',null,h('div.top',null,h('span',null,live(nx)?'지금 상영 중':n===0?'오늘 상영':'곧 상영'),h('span.d',{'aria-label':n?`${n}일 남음`:'오늘'},n?`D-${n}`:'D-day')),
     h('h2.t',null,nx.title),h('p',null,when(nx)+(more?` (이날 ${more}편 더)`:'')),h('div.cut'),
-    h('div.go',null,nx.links.length?ext(nx.links[0],'dark',`${nx.title} 같이 보기`,play(),'같이 보기'):h('button.dark',{onclick:()=>edit({mode:'film',item:nx})},'볼 링크 붙이기')));
+    h('div.go',null,nx.links.length?ext(nx.links[0],'dark',`${nx.title} 같이 보기`,play(),'같이 보기'):h('button.dark',{onclick:()=>edit({mode:'film',item:nx})},'링크 삽입')));
 }
 function filmRow(f){const r=past(f),mine=me&&rev(f,me);
   return h('div.film'+(f.wait?'.wait':''),null,h('div.r',null,h('div.g',null,h('h3.t',null,f.title),h('p.sub',null,[timeText(f.time)||'시간 미정',f.memo].filter(Boolean).join(' · '))),h('button.bare',{onclick:()=>edit({mode:'film',item:f}),'aria-label':f.title+' 수정'},f.wait?'저장 중':'수정')),
